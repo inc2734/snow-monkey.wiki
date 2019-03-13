@@ -20,7 +20,7 @@ add_filter( 'snow_monkey_use_awesome_components', '__return_true' );
 add_filter(
 	'snow_monkey_related_posts_args',
 	function( $args ) {
-		$args;
+		return $args;
 	}
 );
 ```
