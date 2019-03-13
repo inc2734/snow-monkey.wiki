@@ -40,3 +40,21 @@ add_filter(
 	}
 );
 ```
+
+## snow_monkey_member_post_active_post_types
+
+Snow Monkey Member Postに適用される投稿タイプを設定
+
+```
+/**
+ * @param array $active_post_types 現在適用されている投稿タイプ配列
+ * @return array 適用する投稿タイプ配列
+ */
+add_filter(
+	'snow_monkey_member_post_active_post_types',
+	function( $active_post_types ) {
+		$active_post_types[] = 'news';	// newsと言うカスタム投稿タイプを加える場合
+		return $active_post_types;
+	}
+);
+```
