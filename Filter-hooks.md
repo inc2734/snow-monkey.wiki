@@ -8,6 +8,14 @@ HTML コンポーネント挿入機能を有効化
 add_filter( 'snow_monkey_use_awesome_components', '__return_true' );
 ```
 
+## snow_monkey_display_contents_outline
+
+投稿への目次の自動表示を有効化
+
+```
+add_filter( 'snow_monkey_display_contents_outline', '__return_true' );
+```
+
 ## snow_monkey_related_posts_args
 
 関連記事のクエリをカスタマイズ
