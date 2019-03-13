@@ -54,10 +54,112 @@ Snow Monkey Member Postに適用される投稿タイプを設定
 add_filter(
 	'snow_monkey_member_post_active_post_types',
 	function( $active_post_types ) {
-		$active_post_types[] = 'news';	// newsと言うカスタム投稿タイプを加える場合
+		// newsと言うカスタム投稿タイプを加える場合の例
+		$active_post_types[] = 'news';
 		return $active_post_types;
 	}
 );
+```
+
+## snow_monkey_breadcrumbs
+
+パンくずの設定
+
+```
+/**
+ * @param array $items パンくずの配列
+ * @return array パンくずの配列
+ */
+add_filter(
+	'snow_monkey_breadcrumbs',
+	function( $items ) {
+		// パンくず最後の項目を変更する場合の例
+		$items[ count( $items ) - 1 ] = [
+			'link' => リンクURL,
+			'title' => パンくずに表示するタイトル文字列,
+		];
+		return $items;
+	}
+);
+```
+
+## snow_monkey_template_part_root
+
+テンプレートのルートディレクトリを設定
+( 5.3.1以降、非推奨。後述のsnow_monkey_template_part_root_hierarchyに移行 ）
+
+MEMO:
+テンプレートのルートディレクトリとして参照する。
+対象のルートディレクトリに対象のテンプレートファイルがある場合はそれを読み込む。
+無ければ、テーマから読み込む。
+なお、このFilter hookが複数使用された場合は、優先度が最も低いものの結果がルートディレクトリに設定される。
+
+```
+/**
+ * @param array $root 元のルートディレクトリ
+ * @param array $slug 対象のtemplateのslug
+ * @param array $name 対象のtemplateの名前
+ * @param array $vars パラメータ
+ * @return $root ルート先とするディレクトリ
+ */
+add_filter(
+	'snow_monkey_template_part_root',
+	function( $root, $slug, $name, $vars ) {
+		return __DIR__ . '/templates';
+	},
+	10,
+	4
+);
+```
+
+## snow_monkey_template_part_root_hierarchy
+
+テンプレートのルートディレクトリを配列で設定
+( 5.3.0以降 ）
+
+MEMO:
+配列内を順にルートディレクトリとして参照する。
+対象のルートディレクトリに対象のテンプレートファイルがある場合はそれを読み込む。
+無ければ、次のルートディレクトリを読んでいく。
+すべてがない場合、テーマから読み込む。
+
+ルートディレクトリが重複した場合は並びの若い順に一意性を保つ。
+なお、このFilter hookが複数使用された場合は、優先度が最も低いものの結果が最終的に設定される。
+
+```
+/**
+ * @param array $hierarchy ルートディレクトリ配列
+ * @param array $slug 対象のtemplateのslug
+ * @param array $name 対象のtemplateの名前
+ * @param array $vars パラメータ
+ * @return $root ルート先とするディレクトリ配列
+ */
+add_filter(
+	'snow_monkey_template_part_root_hierarchy',
+	function( $hierarchy, $slug, $name, $vars ) {
+		$hierarchy[] = __DIR__ . '/templates';
+		return $hierarchy;
+	},
+	10,
+	4
+);
+```
+
+## snow_monkey_google_adsense
+
+Googleアドセンスの設定
+
+MEMO:
+広告を表示したくない場合には、returnのみ返却する形で使用する。
+
+```
+/**
+ * @param $ad アドセンス情報
+ * @return $ad アドセンス情報
+ */
+add_filter( 'snow_monkey_google_adsense', function( $ad ) {
+    return $ad;
+} );
 ```
 
 --
@@ -74,7 +176,6 @@ add_filter(
 ## snow_monkey_before_contents_inner
 ## snow_monkey_before_entry_content
 ## snow_monkey_blocks_pro
-## snow_monkey_breadcrumbs
 ## snow_monkey_child_pages_title
 ## snow_monkey_content_width
 ## snow_monkey_controller
@@ -84,7 +185,6 @@ add_filter(
 ## snow_monkey_entry_summary_title_num_words
 ## snow_monkey_get_template_part_ ( $args['slug'] )
 ## snow_monkey_get_template_part_args
-## snow_monkey_google_adsense
 ## snow_monkey_is_output_page_header
 ## snow_monkey_is_output_page_header_title
 ## snow_monkey_layout
@@ -104,6 +204,4 @@ add_filter(
 ## snow_monkey_recent_posts_widget_args
 ## snow_monkey_recent_posts_widget_args_ ( $widget_id )
 ## snow_monkey_sidebar
-## snow_monkey_template_part_root
-## snow_monkey_template_part_root_hierarchy
 ## snow_monkey_view
