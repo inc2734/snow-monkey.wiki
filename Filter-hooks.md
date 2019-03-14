@@ -43,7 +43,7 @@ add_filter(
 
 ## snow_monkey_member_post_active_post_types
 
-Snow Monkey Member Postに適用される投稿タイプを設定
+Snow Monkey Member Postに適用される投稿タイプを設定<br>
 ( Snow Monkey Member Post プラグイン用 )
 
 ```
@@ -85,14 +85,14 @@ add_filter(
 
 ## snow_monkey_template_part_root
 
-テンプレートのルートディレクトリを設定
+テンプレートのルートディレクトリを設定<br>
 ( 5.3.1以降、非推奨。後述のsnow_monkey_template_part_root_hierarchyに移行 ）
 
-MEMO:
-テンプレートのルートディレクトリとして参照する。
-対象のルートディレクトリに対象のテンプレートファイルがある場合はそれを読み込む。
-無ければ、テーマから読み込む。
-なお、このFilter hookが複数使用された場合は、優先度が最も低いものの結果がルートディレクトリに設定される。
+MEMO:<br>
+テンプレートのルートディレクトリとして参照する。<br>
+対象のルートディレクトリに対象のテンプレートファイルがある場合はそれを読み込む。<br>
+無ければ、テーマから読み込む。<br>
+なお、このFilter hookが複数使用された場合は、優先度が最も低いものの結果がルートディレクトリに設定される。<br>
 
 ```
 /**
@@ -114,17 +114,17 @@ add_filter(
 
 ## snow_monkey_template_part_root_hierarchy
 
-テンプレートのルートディレクトリを配列で設定
+テンプレートのルートディレクトリを配列で設定<br>
 ( 5.3.0以降 ）
 
-MEMO:
-配列内を順にルートディレクトリとして参照する。
-対象のルートディレクトリに対象のテンプレートファイルがある場合はそれを読み込む。
-無ければ、次のルートディレクトリを読んでいく。
-すべてがない場合、テーマから読み込む。
-
-ルートディレクトリが重複した場合は並びの若い順に一意性を保つ。
-なお、このFilter hookが複数使用された場合は、優先度が最も低いものの結果が最終的に設定される。
+MEMO:<br>
+配列内を順にルートディレクトリとして参照する。<br>
+対象のルートディレクトリに対象のテンプレートファイルがある場合はそれを読み込む。<br>
+無ければ、次のルートディレクトリを読んでいく。<br>
+すべてがない場合、テーマから読み込む。<br>
+<br>
+ルートディレクトリが重複した場合は並びの若い順に一意性を保つ。<br>
+なお、このFilter hookが複数使用された場合は、優先度が最も低いものの結果が最終的に設定される。<br>
 
 ```
 /**
@@ -149,8 +149,8 @@ add_filter(
 
 Googleアドセンスの設定
 
-MEMO:
-広告を表示したくない場合には、returnのみ返却する形で使用する。
+MEMO:<br>
+広告を表示したくない場合には、returnで値を返却しない形で使用する。
 
 ```
 /**
@@ -162,7 +162,16 @@ add_filter( 'snow_monkey_google_adsense', function( $ad ) {
 } );
 ```
 
---
+## snow_monkey_prepend_drawer_nav
+
+ドロワーナビゲーション内メニュー前にHTMLを表示
+```
+add_filter( 'snow_monkey_prepend_drawer_nav', function() {
+    echo '表示したいhtml文字列';
+} );
+```
+
+-
 
 # Filter hooks一覧
 
@@ -196,7 +205,6 @@ add_filter( 'snow_monkey_google_adsense', function( $ad ) {
 ## snow_monkey_pre_page_header_image_url
 ## snow_monkey_prepend_body
 ## snow_monkey_prepend_contents
-## snow_monkey_prepend_drawer_nav
 ## snow_monkey_prepend_footer
 ## snow_monkey_prepend_main
 ## snow_monkey_prepend_sidebar
