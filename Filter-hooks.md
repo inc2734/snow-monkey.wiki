@@ -180,6 +180,18 @@ add_filter( 'snow_monkey_prepend_body', function() {
 } );
 ```
 
+## snow_monkey_copyright
+
+copyrightの記述を設定する（内部用）
+
+MEMO: 5.4.8 現在、内部のみ使用可能。外部設定しても動作はしません。<br>
+理由としては、copyrightについてはカスタマイザーで設定する事が推奨される為。<br>
+app/setup/copyright.phpにて最優先な取得を行われています。
+```
+add_filter( 'snow_monkey_copyright', function( $value ) {
+    return '表示させたいhtml文字列';
+} );
+```
 
 # Filter hooks一覧
 
@@ -196,7 +208,6 @@ add_filter( 'snow_monkey_prepend_body', function() {
 ## snow_monkey_child_pages_title
 ## snow_monkey_content_width
 ## snow_monkey_controller
-## snow_monkey_copyright
 ## snow_monkey_design_skin_choices
 ## snow_monkey_entry_meta_items
 ## snow_monkey_entry_summary_title_num_words
