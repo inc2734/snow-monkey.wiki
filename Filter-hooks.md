@@ -171,7 +171,15 @@ add_filter( 'snow_monkey_prepend_drawer_nav', function() {
 } );
 ```
 
--
+## snow_monkey_prepend_body
+
+bodyタグの直後にHTMLを表示させる
+```
+add_filter( 'snow_monkey_prepend_body', function() {
+    echo '表示させたいhtml文字列';
+} );
+```
+
 
 # Filter hooks一覧
 
@@ -203,7 +211,6 @@ add_filter( 'snow_monkey_prepend_drawer_nav', function() {
 ## snow_monkey_page_header_thumbnail_size
 ## snow_monkey_page_header_title
 ## snow_monkey_pre_page_header_image_url
-## snow_monkey_prepend_body
 ## snow_monkey_prepend_contents
 ## snow_monkey_prepend_footer
 ## snow_monkey_prepend_main
