@@ -157,27 +157,38 @@ MEMO:<br>
  * @param $ad アドセンス情報
  * @return $ad アドセンス情報
  */
-add_filter( 'snow_monkey_google_adsense', function( $ad ) {
-    return $ad;
-} );
+add_filter(
+	'snow_monkey_google_adsense',
+	function( $ad ) {
+		return $ad;
+	}
+);
 ```
 
 ## snow_monkey_prepend_drawer_nav
 
 ドロワーナビゲーション内メニュー前にHTMLを表示
+
 ```
-add_filter( 'snow_monkey_prepend_drawer_nav', function() {
-    echo '表示したいhtml文字列';
-} );
+add_filter(
+	'snow_monkey_prepend_drawer_nav',
+	function() {
+		echo '表示したいhtml文字列';
+	}
+);
 ```
 
 ## snow_monkey_prepend_body
 
 bodyタグの直後にHTMLを表示させる
+
 ```
-add_filter( 'snow_monkey_prepend_body', function() {
-    echo '表示させたいhtml文字列';
-} );
+add_filter(
+	'snow_monkey_prepend_body',
+	function() {
+		echo '表示させたいhtml文字列';
+	}
+);
 ```
 
 ## snow_monkey_copyright
@@ -187,10 +198,105 @@ copyrightの記述を設定する（内部用）
 MEMO: 5.4.8 現在、内部のみ使用可能。外部設定しても動作はしません。<br>
 理由としては、copyrightについてはカスタマイザーで設定する事が推奨される為。<br>
 app/setup/copyright.phpにて最優先な取得を行われています。
+
 ```
-add_filter( 'snow_monkey_copyright', function( $value ) {
-    return '表示させたいhtml文字列';
-} );
+add_filter(
+	'snow_monkey_copyright',
+	function( $value ) {
+		return '表示させたいhtml文字列';
+	}
+);
+```
+
+## snow_monkey_get_template_part_args
+
+テンプレートパーツの取得クエリを操作する
+
+MEMO: 特定のテンプレートパーツ内のフックの追加や削除は、$args['slug']などで判定し、このフックで削除します。
+
+```
+/**
+ * @param $args テンプレート取得クエリ
+ * @return $args テンプレート取得クエリ
+ */
+add_filter(
+	'snow_monkey_get_template_part_args',
+	function( $args ) {
+		return $args;
+	}
+);
+```
+
+## snow_monkey_get_template_part_**$args['slug']**
+
+該当のテンプレートパーツの出力を変更
+
+MEMO: フック名の$args['slug']の部分は、該当のテンプレートパーツのslug名となります。<br>
+想定される使い方として、テンプレートの特定のHTMLを置換するなどに使います。（コードを参照）
+
+```
+/**
+ * @param $name テンプレート名
+ * @param $vars テンプレートへのリクエスト配列
+ */
+add_filter(
+	'snow_monkey_get_template_part_templates/view/404',
+	function( $name, $vars ) {
+		\Framework\Helper::get_template_part( 'templates/view/404' );
+		$html = ob_get_clean();
+		ob_start();
+		$html = mb_ereg_replace(
+			'書き換え前の文字列',
+			'書き換え後の文字列',
+			$html
+		);
+		echo $html;
+	},
+	10,
+	2
+);
+```
+
+## snow_monkey_template_part_render
+
+テンプレートパーツの最終出力を書き換える
+
+```
+/**
+ * @param $html テンプレートパーツの出力HTML
+ * @param $slug テンプレートパーツのslug
+ * @param $vars テンプレートパーツの名前
+ * @param $vars テンプレートパーツのリクエスト配列
+ */
+add_filter(
+	'snow_monkey_template_part_render',
+	function( $html, $slug, $name, $vars ) {
+		echo $html;
+	},
+	10,
+	4
+);
+```
+
+## snow_monkey_design_skin_choices
+
+デザインスキンの選択設定
+
+MEMO: デザインスキンに対して使用する。<br>
+実際に存在しないデザインスキンを反映させると問題となるので、デザインスキン以外での使用は非推奨。
+
+```
+/**
+ * @param $choices デザインスキンの選択用配列
+ * @return $choices デザインスキンの選択用配列
+ */
+add_filter(
+	'snow_monkey_design_skin_choices',
+	function( $choices ) {
+		$choices[ 'デザインスキンのslug' ] = 'デザインスキンの選択に表示するデザインスキン名';
+		return $choices;
+	}
+);
 ```
 
 # Filter hooks一覧
@@ -208,11 +314,8 @@ add_filter( 'snow_monkey_copyright', function( $value ) {
 ## snow_monkey_child_pages_title
 ## snow_monkey_content_width
 ## snow_monkey_controller
-## snow_monkey_design_skin_choices
 ## snow_monkey_entry_meta_items
 ## snow_monkey_entry_summary_title_num_words
-## snow_monkey_get_template_part_ ( $args['slug'] )
-## snow_monkey_get_template_part_args
 ## snow_monkey_is_output_page_header
 ## snow_monkey_is_output_page_header_title
 ## snow_monkey_layout
