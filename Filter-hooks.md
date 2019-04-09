@@ -178,6 +178,19 @@ add_filter(
 );
 ```
 
+## snow_monkey_append_drawer_nav
+
+ドロワーナビゲーション内メニュー後にHTMLを表示
+
+```
+add_filter(
+	'snow_monkey_append_drawer_nav',
+	function() {
+		echo '表示したいhtml文字列';
+	}
+);
+```
+
 ## snow_monkey_prepend_body
 
 bodyタグの直後にHTMLを表示させる
@@ -299,13 +312,26 @@ add_filter(
 );
 ```
 
+## snow_monkey_append_footer
+
+フッターの後にhtmlを挿入する
+
+MEMO: 位置的には、コピーライトの上となる。
+
+```
+add_filter(
+	'snow_monkey_append_footer',
+	function() {
+		echo '表示させたいhtml文字列';
+	}
+);
+```
+
 # Filter hooks一覧
 
 ## snow_monkey_after_contents_inner
 ## snow_monkey_after_entry_content
 ## snow_monkey_append_contents
-## snow_monkey_append_drawer_nav
-## snow_monkey_append_footer
 ## snow_monkey_append_main
 ## snow_monkey_append_sidebar
 ## snow_monkey_before_contents_inner
