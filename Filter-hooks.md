@@ -312,11 +312,26 @@ add_filter(
 );
 ```
 
+## snow_monkey_prepend_footer
+
+フッターの前にhtmlを挿入する
+
+MEMO: 位置的には、<footer>タグの後（ソーシャルナビの前）となる。
+
+```
+add_filter(
+	'snow_monkey_prepend_footer',
+	function() {
+		echo '表示させたいhtml文字列';
+	}
+);
+```
+
 ## snow_monkey_append_footer
 
 フッターの後にhtmlを挿入する
 
-MEMO: 位置的には、コピーライトの上となる。
+MEMO: 位置的には、</footer>タグの前。コピーライトの上（正しくはページトップの前）となる。
 
 ```
 add_filter(
@@ -327,13 +342,44 @@ add_filter(
 );
 ```
 
+## snow_monkey_prepend_sidebar
+
+サイドバーの最初にhtmlを挿入する
+
+MEMO: サイドバーの<aside>の後に挿入される。
+
+```
+add_filter(
+	'snow_monkey_prepend_sidebar',
+	function() {
+		echo '表示させたいhtml文字列';
+	}
+);
+```
+
+## snow_monkey_append_sidebar
+
+サイドバーの最後にhtmlを挿入する
+
+MEMO: サイドバーの</aside>の前に挿入される。
+
+```
+add_filter(
+	'snow_monkey_append_sidebar',
+	function() {
+		echo '表示させたいhtml文字列';
+	}
+);
+```
+
+
+
 # Filter hooks一覧
 
 ## snow_monkey_after_contents_inner
 ## snow_monkey_after_entry_content
 ## snow_monkey_append_contents
 ## snow_monkey_append_main
-## snow_monkey_append_sidebar
 ## snow_monkey_before_contents_inner
 ## snow_monkey_before_entry_content
 ## snow_monkey_blocks_pro
@@ -352,9 +398,7 @@ add_filter(
 ## snow_monkey_page_header_title
 ## snow_monkey_pre_page_header_image_url
 ## snow_monkey_prepend_contents
-## snow_monkey_prepend_footer
 ## snow_monkey_prepend_main
-## snow_monkey_prepend_sidebar
 ## snow_monkey_prev_next_nav_title
 ## snow_monkey_recent_posts_widget_args
 ## snow_monkey_recent_posts_widget_args_ ( $widget_id )
