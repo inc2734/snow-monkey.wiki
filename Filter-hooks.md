@@ -240,7 +240,7 @@ add_filter(
 );
 ```
 
-## snow_monkey_get_template_part_**$args['slug']**
+## snow_monkey_get_template_part_$args['slug']
 
 該当のテンプレートパーツの出力を変更
 
@@ -316,7 +316,7 @@ add_filter(
 
 フッターの前にhtmlを挿入する
 
-MEMO: 位置的には、<footer>タグの後（ソーシャルナビの前）となる。
+MEMO: 位置的には、&lt;footer&gt;タグの後（ソーシャルナビの前）となる。
 
 ```
 add_filter(
@@ -331,7 +331,7 @@ add_filter(
 
 フッターの後にhtmlを挿入する
 
-MEMO: 位置的には、</footer>タグの前。コピーライトの上（正しくはページトップの前）となる。
+MEMO: 位置的には、&lt;/footer&gt;タグの前。コピーライトの上（正しくはページトップの前）となる。
 
 ```
 add_filter(
@@ -346,7 +346,7 @@ add_filter(
 
 サイドバーの最初にhtmlを挿入する
 
-MEMO: サイドバーの<aside>の後に挿入される。
+MEMO: サイドバーの&lt;aside&gt;の後に挿入される。
 
 ```
 add_filter(
@@ -361,7 +361,7 @@ add_filter(
 
 サイドバーの最後にhtmlを挿入する
 
-MEMO: サイドバーの</aside>の前に挿入される。
+MEMO: サイドバーの&lt;/aside&gt;の前に挿入される。
 
 ```
 add_filter(
