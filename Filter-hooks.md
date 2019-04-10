@@ -204,9 +204,19 @@ add_filter(
 );
 ```
 
+## snow_monkey_blocks_pro
+
+別プラグインのSnow Monkey BlocksのProブロックの使用許可を設定する<br>
+(内部用な為、使用は非推奨)
+
+```
+add_filter( 'snow_monkey_blocks_pro', '__return_true' );
+```
+
 ## snow_monkey_copyright
 
-copyrightの記述を設定する（内部用）
+copyrightの記述を設定する<br>
+(内部用な為、使用できません)
 
 MEMO: 5.4.8 現在、内部のみ使用可能。外部設定しても動作はしません。<br>
 理由としては、copyrightについてはカスタマイザーで設定する事が推奨される為。<br>
@@ -374,7 +384,7 @@ add_filter(
 
 
 
-# Filter hooks一覧
+# Filter hooks一覧 （２７項目）
 
 ## snow_monkey_after_contents_inner
 ## snow_monkey_after_entry_content
@@ -382,9 +392,9 @@ add_filter(
 ## snow_monkey_append_main
 ## snow_monkey_before_contents_inner
 ## snow_monkey_before_entry_content
-## snow_monkey_blocks_pro
 ## snow_monkey_child_pages_title
 ## snow_monkey_content_width
+MEMO : コンテンツの横幅を返却する（カスタマイザーの値が優遇されている？内部用？）
 ## snow_monkey_controller
 ## snow_monkey_entry_meta_items
 ## snow_monkey_entry_summary_title_num_words
