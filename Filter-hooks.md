@@ -170,7 +170,7 @@ add_filter(
 ドロワーナビゲーション内メニュー前にHTMLを表示
 
 ```
-add_filter(
+add_action(
 	'snow_monkey_prepend_drawer_nav',
 	function() {
 		echo '表示したいhtml文字列';
@@ -183,7 +183,7 @@ add_filter(
 ドロワーナビゲーション内メニュー後にHTMLを表示
 
 ```
-add_filter(
+add_action(
 	'snow_monkey_append_drawer_nav',
 	function() {
 		echo '表示したいhtml文字列';
@@ -196,7 +196,7 @@ add_filter(
 bodyタグの直後にHTMLを表示させる
 
 ```
-add_filter(
+add_action(
 	'snow_monkey_prepend_body',
 	function() {
 		echo '表示させたいhtml文字列';
@@ -262,7 +262,7 @@ MEMO: フック名の$args['slug']の部分は、該当のテンプレートパ�
  * @param $name テンプレート名
  * @param $vars テンプレートへのリクエスト配列
  */
-add_filter(
+add_action(
 	'snow_monkey_get_template_part_templates/view/404',
 	function( $name, $vars ) {
 		\Framework\Helper::get_template_part( 'templates/view/404' );
@@ -291,7 +291,7 @@ add_filter(
  * @param $vars テンプレートパーツの名前
  * @param $vars テンプレートパーツのリクエスト配列
  */
-add_filter(
+add_action(
 	'snow_monkey_template_part_render',
 	function( $html, $slug, $name, $vars ) {
 		echo $html;
@@ -329,7 +329,7 @@ add_filter(
 MEMO: 位置的には、&lt;footer&gt;タグの後（ソーシャルナビの前）となる。
 
 ```
-add_filter(
+add_action(
 	'snow_monkey_prepend_footer',
 	function() {
 		echo '表示させたいhtml文字列';
@@ -344,7 +344,7 @@ add_filter(
 MEMO: 位置的には、&lt;/footer&gt;タグの前。コピーライトの上（正しくはページトップの前）となる。
 
 ```
-add_filter(
+add_action(
 	'snow_monkey_append_footer',
 	function() {
 		echo '表示させたいhtml文字列';
@@ -359,7 +359,7 @@ add_filter(
 MEMO: サイドバーの&lt;aside&gt;の後に挿入される。
 
 ```
-add_filter(
+add_action(
 	'snow_monkey_prepend_sidebar',
 	function() {
 		echo '表示させたいhtml文字列';
@@ -374,7 +374,7 @@ add_filter(
 MEMO: サイドバーの&lt;/aside&gt;の前に挿入される。
 
 ```
-add_filter(
+add_action(
 	'snow_monkey_append_sidebar',
 	function() {
 		echo '表示させたいhtml文字列';
@@ -420,6 +420,7 @@ add_filter(
 
 MEMO: デフォルトは優先度20。
 
+```
 add_action(
 	'snow_monkey_sidebar',
 	function() {
@@ -428,6 +429,7 @@ add_action(
 		}
 	}
 );
+```
 
 # Filter hooks一覧 （24項目）
 
