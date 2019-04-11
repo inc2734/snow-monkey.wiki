@@ -1,4 +1,4 @@
-# Filter hooks
+# Filter hooks リファレンス（25項目）
 
 ## snow_monkey_use_awesome_components
 
@@ -414,7 +414,22 @@ add_filter(
 );
 ```
 
-# Filter hooks一覧 （２５項目）
+## snow_monkey_sidebar
+
+サイドバーのテンプレートパーツの読み込みを制御
+
+MEMO: デフォルトは優先度20。
+
+add_action(
+	'snow_monkey_sidebar',
+	function() {
+		if ( 該当テンプレートパーツに変更する条件 ) {
+			\Framework\Helper::get_template_part( 'template-parts/widget-area/テンプレートパーツ名' );
+		}
+	}
+);
+
+# Filter hooks一覧 （24項目）
 
 ## snow_monkey_after_contents_inner
 ## snow_monkey_after_entry_content
@@ -440,5 +455,4 @@ MEMO : コンテンツの横幅を返却する（カスタマイザーの値が�
 ## snow_monkey_prepend_contents
 ## snow_monkey_prepend_main
 ## snow_monkey_prev_next_nav_title
-## snow_monkey_sidebar
 ## snow_monkey_view
