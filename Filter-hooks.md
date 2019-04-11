@@ -382,9 +382,39 @@ add_filter(
 );
 ```
 
+## snow_monkey_recent_posts_widget_args
 
+ウィジェット「Snow Monkey: 最近の投稿」の取得クエリを操作する
 
-# Filter hooks一覧 （２７項目）
+```
+add_filter(
+	'snow_monkey_recent_posts_widget_args',
+	function( $args ) {
+		// カスタム投稿（news）を最新の記事に含める例
+		$args['post_type'] = [ 'post', 'news' ];
+		return $args;
+	}
+);
+```
+
+## snow_monkey_recent_posts_widget_args_$widget_id
+
+ウィジェット「Snow Monkey: 最近の投稿」の該当ウィジェットIDの取得クエリを操作する
+
+MEMO: $widget_idはウィジェットIDとなります。
+
+```
+add_filter(
+	'snow_monkey_recent_posts_widget_args_$widget_id',
+	function( $args ) {
+		// 該当ウィジェットIDの、カスタム投稿（news）を最新の記事に含める例
+		$args['post_type'] = [ 'post', 'news' ];
+		return $args;
+	}
+);
+```
+
+# Filter hooks一覧 （２５項目）
 
 ## snow_monkey_after_contents_inner
 ## snow_monkey_after_entry_content
@@ -410,7 +440,5 @@ MEMO : コンテンツの横幅を返却する（カスタマイザーの値が�
 ## snow_monkey_prepend_contents
 ## snow_monkey_prepend_main
 ## snow_monkey_prev_next_nav_title
-## snow_monkey_recent_posts_widget_args
-## snow_monkey_recent_posts_widget_args_ ( $widget_id )
 ## snow_monkey_sidebar
 ## snow_monkey_view
