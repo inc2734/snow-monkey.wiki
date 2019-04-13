@@ -1,4 +1,4 @@
-# Filter hooks リファレンス（25項目）
+# Filter hooks リファレンス（26項目）
 
 ## snow_monkey_use_awesome_components
 
@@ -387,6 +387,10 @@ add_action(
 ウィジェット「Snow Monkey: 最近の投稿」の取得クエリを操作する
 
 ```
+/**
+ * @param $args 取得クエリ
+ * @return $args 取得クエリ
+ */
 add_filter(
 	'snow_monkey_recent_posts_widget_args',
 	function( $args ) {
@@ -404,6 +408,10 @@ add_filter(
 MEMO: $widget_idはウィジェットIDとなります。
 
 ```
+/**
+ * @param $args 取得クエリ
+ * @return $args 取得クエリ
+ */
 add_filter(
 	'snow_monkey_recent_posts_widget_args_$widget_id',
 	function( $args ) {
@@ -431,7 +439,26 @@ add_action(
 );
 ```
 
-# Filter hooks一覧 （24項目）
+## snow_monkey_pre_page_header_image_url
+
+ページヘッダーの画像URLを設定
+
+MEMO: 適当な画像のURLを返すと表示されるようになり、nullなどであれば表示されないようになる。
+
+```
+/**
+ * @param $url ページヘッダーの画像URL
+ * @return $url ページヘッダーの画像URL
+ */
+add_filter(
+	'snow_monkey_pre_page_header_image_url',
+	function( $url ) {
+		return $url;
+	}
+);
+```
+
+# Filter hooks一覧 （23項目）
 
 ## snow_monkey_after_contents_inner
 ## snow_monkey_after_entry_content
@@ -453,7 +480,6 @@ MEMO : コンテンツの横幅を返却する（カスタマイザーの値が�
 ## snow_monkey_page_header_image_url
 ## snow_monkey_page_header_thumbnail_size
 ## snow_monkey_page_header_title
-## snow_monkey_pre_page_header_image_url
 ## snow_monkey_prepend_contents
 ## snow_monkey_prepend_main
 ## snow_monkey_prev_next_nav_title
