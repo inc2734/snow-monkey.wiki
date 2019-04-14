@@ -1,4 +1,11 @@
-# Filter hooks リファレンス（39項目）
+# Filter hooks 目次（準備中）
+
+
+
+
+
+
+# Filter hooks リファレンス
 
 ## snow_monkey_use_awesome_components
 
@@ -630,7 +637,7 @@ add_action(
 
 ページヘッダータイトルの表示の有効 / 無効を設定する
 
-MEMO: ページヘッダータイトルとは、カスタマイザー設定の「デザイン」「投稿ページ設定」「アイキャッチ画像」の「ページヘッダーの上にタイトルを表示」などを有効にした際に表示されるタイトルの事です。<br>
+MEMO: ページヘッダータイトルとは、カスタマイザー設定の「デザイン」→「投稿ページ設定」→「アイキャッチ画像」の「ページヘッダーの上にタイトルを表示」などを有効にした際に表示されるタイトルの事です。<br>
 こちらの設定値より、後述の「snow_monkey_is_output_page_header」フックの設定値が優先されます。
 
 ```
@@ -652,7 +659,7 @@ add_filter(
 
 ページヘッダーの表示の有効 / 無効を設定する
 
-MEMO: ページヘッダーとは、カスタマイザー設定の「デザイン」「投稿ページ設定」「アイキャッチ画像」を「ページヘッダー」などで有効にした際に表示されるコンテンツです。<br>
+MEMO: ページヘッダーとは、カスタマイザー設定の「デザイン」→「投稿ページ設定」→「アイキャッチ画像」を「ページヘッダー」などで有効にした際に表示されるコンテンツです。<br>
 前述の「snow_monkey_is_output_page_header_title」フックの設定値より、こちらが優先されます。
 
 ```
@@ -691,14 +698,55 @@ add_filter(
 );
 ```
 
-# Filter hooks一覧 （9項目）
+## snow_monkey_page_header_thumbnail_size
+
+ページヘッダー内のアイキャッチ画像サイズを設定
+
+MEMO: デフォルトの設定値はSnow Monkeyで追加されたxlargeとなります。<br>
+WordPress管理画面内の「設定」→「メディア」で標準で用意されている「サムネイル（thumbnail）、中（medium）、大（large）」が変更値として使用可。
+
+```
+/**
+ * @param $size ページヘッダー内のアイキャッチ画像サイズslug
+ * @return $size ページヘッダー内のアイキャッチ画像サイズslug
+ */
+add_filter(
+	'snow_monkey_page_header_thumbnail_size',
+	function( $size ) {
+		return $size;
+	},
+	10,
+	1
+);
+```
+
+## snow_monkey_entry_summary_title_num_words
+
+投稿タイトルのトリム文字数を指定
+
+MEMO: マルチバイトパッチを当てている場合は、半分の値を返却しましょう。
+
+```
+/**
+ * @param $num トリム文字数
+ * @return $num トリム文字数
+ */
+add_filter(
+	'snow_monkey_entry_summary_title_num_words',
+	function( $num ) {
+		return class_exists( 'multibyte_patch' ) ? 40 : 80;
+	},
+	10,
+	1
+);
+```
+
+# Filter hooks一覧 （7項目）
 
 ## snow_monkey_child_pages_title
 ## snow_monkey_controller
-## snow_monkey_entry_summary_title_num_words
 ## snow_monkey_layout
 ## snow_monkey_output_google_analytics
 ## snow_monkey_output_google_tag_manager
 ## snow_monkey_page_header_image_url
-## snow_monkey_page_header_thumbnail_size
 ## snow_monkey_view
