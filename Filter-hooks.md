@@ -1,4 +1,4 @@
-# Filter hooks リファレンス（26項目）
+# Filter hooks リファレンス（35項目）
 
 ## snow_monkey_use_awesome_components
 
@@ -458,17 +458,152 @@ add_filter(
 );
 ```
 
-# Filter hooks一覧 （23項目）
+## snow_monkey_prepend_main
+
+メインコンテンツ前にHTMLを追加
+
+MEMO: &lt;manin&gt;の後に追加される。
+
+```
+add_action(
+	'snow_monkey_prepend_main',
+	function() {
+		echo '表示したいHTML';
+	}
+);
+```
+
+## snow_monkey_append_main
+
+メインコンテンツ後にHTMLを追加
+
+MEMO: &lt;/manin&gt;の前に追加される。
+
+```
+add_action(
+	'snow_monkey_append_main',
+	function() {
+		echo '表示したいHTML';
+	}
+);
+```
+
+## snow_monkey_prepend_contents
+
+コンテンツの先頭にHTMLを追加
+
+MEMO: &lt;div class="l-contents" role="document"&gt;の後に追加される。
+位置としてはお知らせバーの上辺りになります。
+
+```
+add_action(
+	'snow_monkey_prepend_contents',
+	function() {
+		echo '表示したいHTML';
+	}
+);
+```
+
+## snow_monkey_append_contents
+
+コンテンツの最終にHTMLを追加
+
+MEMO: &lt;div class="l-contents" role="document"&gt;の閉じタグ前に追加される。<br>
+位置としては、ソーシャルナビを含む、フッター表示の前です。
+
+```
+add_action(
+	'snow_monkey_prepend_contents',
+	function() {
+		echo '表示したいHTML';
+	}
+);
+```
+
+## snow_monkey_before_contents_inner
+
+インナーコンテンツ先頭の位置にHTMLを追加する
+
+MEMO: 位置としては、パンくずをコンテンツの上と設定していれば、その下辺りになります。
+
+```
+add_action(
+	'snow_monkey_before_contents_inner',
+	function() {
+		echo '表示したいHTML';
+	}
+);
+```
 
 ## snow_monkey_after_contents_inner
-## snow_monkey_after_entry_content
-## snow_monkey_append_contents
-## snow_monkey_append_main
-## snow_monkey_before_contents_inner
+
+インナーコンテンツ最終の位置にHTMLを追加する
+
+MEMO: 位置としては、パンくずをコンテンツの下と設定していれば、その上辺りになります。
+
+```
+add_action(
+	'snow_monkey_after_contents_inner',
+	function() {
+		echo '表示したいHTML';
+	}
+);
+```
+
 ## snow_monkey_before_entry_content
-## snow_monkey_child_pages_title
+
+エントリーコンテンツの先頭にHTMLを追加する
+
+MEMO: 投稿や固定ページであれば、投稿本文、または固定ページのページ編集内容の先頭となります。
+
+```
+add_action(
+	'snow_monkey_before_entry_content',
+	function() {
+		echo '表示したいHTML';
+	}
+);
+```
+
+## snow_monkey_after_entry_content
+
+エントリーコンテンツの最終にHTMLを追加する
+
+MEMO: 投稿や固定ページであれば、投稿本文、または固定ページのページ編集内容の最終となります。
+
+```
+add_action(
+	'snow_monkey_after_entry_content',
+	function() {
+		echo '表示したいHTML';
+	}
+);
+```
+
 ## snow_monkey_content_width
-MEMO : コンテンツの横幅を返却する（カスタマイザーの値が優遇されている？内部用？）
+
+コンテンツの横幅を設定する
+
+MEMO: 基本的に、カスタマイザーで設定されたコンテンツの横幅の値が優遇されます。<br>
+デザインスキン等の場合にカスタマイザーを使用させず、コンテンツの横幅の設定を固定化する際などに使用されます。<br>
+デフォルトは、1220です。(5.6.1現在）
+
+```
+/**
+ * @param $width コンテンツの横幅
+ * @return $width コンテンツの横幅
+ */
+add_filter(
+	'snow_monkey_content_width',
+	function( $width ) {
+		return $width;
+	}
+);
+```
+
+# Filter hooks一覧 （13項目）
+
+## snow_monkey_child_pages_title
 ## snow_monkey_controller
 ## snow_monkey_entry_meta_items
 ## snow_monkey_entry_summary_title_num_words
@@ -480,7 +615,4 @@ MEMO : コンテンツの横幅を返却する（カスタマイザーの値が�
 ## snow_monkey_page_header_image_url
 ## snow_monkey_page_header_thumbnail_size
 ## snow_monkey_page_header_title
-## snow_monkey_prepend_contents
-## snow_monkey_prepend_main
-## snow_monkey_prev_next_nav_title
 ## snow_monkey_view
