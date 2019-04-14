@@ -465,6 +465,12 @@ add_filter(
 );
 ```
 
+## snow_monkey_page_header_image_url
+
+5.6.1現在、廃止予定フック<br>
+前述のsnow_monkey_pre_page_header_image_urlへ変更されました。<br>
+使い方などは、そちらをご確認ください。
+
 ## snow_monkey_prepend_main
 
 メインコンテンツ前にHTMLを追加
@@ -741,12 +747,11 @@ add_filter(
 );
 ```
 
-# Filter hooks一覧 （7項目）
+# Filter hooks一覧 （6項目）
 
 ## snow_monkey_child_pages_title
 ## snow_monkey_controller
 ## snow_monkey_layout
 ## snow_monkey_output_google_analytics
 ## snow_monkey_output_google_tag_manager
-## snow_monkey_page_header_image_url
 ## snow_monkey_view
