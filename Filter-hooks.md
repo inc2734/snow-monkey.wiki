@@ -1,4 +1,4 @@
-# Filter hooks リファレンス（36項目）
+# Filter hooks リファレンス（39項目）
 
 ## snow_monkey_use_awesome_components
 
@@ -616,7 +616,7 @@ MEMO: 投稿の概要要素とは、投稿記事タイトル下の「投稿日�
 - 41以上 : カテゴリの後ろ
 
 ```
-add_filter(
+add_action(
 	'snow_monkey_entry_meta_items',
 	function() {
 		echo '<li class="c-meta__item c-meta__item--アイテム名">表示したいHTML</li>';
@@ -626,17 +626,79 @@ add_filter(
 );
 ```
 
-# Filter hooks一覧 （12項目）
+## snow_monkey_is_output_page_header_title
+
+ページヘッダータイトルの表示の有効 / 無効を設定する
+
+MEMO: ページヘッダータイトルとは、カスタマイザー設定の「デザイン」「投稿ページ設定」「アイキャッチ画像」の「ページヘッダーの上にタイトルを表示」などを有効にした際に表示されるタイトルの事です。<br>
+こちらの設定値より、後述の「snow_monkey_is_output_page_header」フックの設定値が優先されます。
+
+```
+/**
+ * @param $is_output ページヘッダータイトルを表示するか(boolean)
+ * @return $is_output ページヘッダータイトルを表示するか(boolean)
+ */
+add_filter(
+	'snow_monkey_is_output_page_header_title',
+	function( $is_output ) {
+		return $is_output;
+	},
+	10,
+	1
+);
+```
+
+## snow_monkey_is_output_page_header
+
+ページヘッダーの表示の有効 / 無効を設定する
+
+MEMO: ページヘッダーとは、カスタマイザー設定の「デザイン」「投稿ページ設定」「アイキャッチ画像」を「ページヘッダー」などで有効にした際に表示されるコンテンツです。<br>
+前述の「snow_monkey_is_output_page_header_title」フックの設定値より、こちらが優先されます。
+
+```
+/**
+ * @param $is_output ページヘッダーを表示するか(boolean)
+ * @return $is_output ページヘッダーを表示するか(boolean)
+ */
+add_filter(
+	'snow_monkey_is_output_page_header',
+	function( $is_output ) {
+		return $is_output;
+	},
+	10,
+	1
+);
+```
+
+## snow_monkey_page_header_title
+
+ページヘッダータイトルを設定する
+
+MEMO: ページヘッダータイトルについては、前述「snow_monkey_is_output_page_header_title」を参照。
+
+```
+/**
+ * @param $title ページヘッダータイトル
+ * @return $title ページヘッダータイトル
+ */
+add_filter(
+	'snow_monkey_page_header_title',
+	function( $title ) {
+		return $title;
+	},
+	10,
+	1
+);
+```
+
+# Filter hooks一覧 （9項目）
 
 ## snow_monkey_child_pages_title
 ## snow_monkey_controller
 ## snow_monkey_entry_summary_title_num_words
-## snow_monkey_is_output_page_header
-## snow_monkey_is_output_page_header_title
 ## snow_monkey_layout
 ## snow_monkey_output_google_analytics
 ## snow_monkey_output_google_tag_manager
 ## snow_monkey_page_header_image_url
 ## snow_monkey_page_header_thumbnail_size
-## snow_monkey_page_header_title
 ## snow_monkey_view
