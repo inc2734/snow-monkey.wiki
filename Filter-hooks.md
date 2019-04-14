@@ -1,4 +1,4 @@
-# Filter hooks リファレンス（35項目）
+# Filter hooks リファレンス（36項目）
 
 ## snow_monkey_use_awesome_components
 
@@ -601,11 +601,35 @@ add_filter(
 );
 ```
 
-# Filter hooks一覧 （13項目）
+## snow_monkey_entry_meta_items
+
+投稿の概要要素(entry_meta)を追加する
+
+MEMO: 投稿の概要要素とは、投稿記事タイトル下の「投稿日時、更新日時、投稿者名、カテゴリ」などの要素を指します。<br>
+&lt;ul&gt;タグ内に書かれているフックな為、&lt;li&gt;から記述する必要があります。（5.6.1現在）<br>
+各優先度によって表示される位置が異なります。（下記の数値位置は、5.6.1現在）<br>
+
+- 1〜10 : 先頭
+- 11〜20 : 投稿日の後ろ
+- 21〜30 : 更新日の後ろ
+- 31〜40 : 投稿者の後ろ
+- 41以上 : カテゴリの後ろ
+
+```
+add_filter(
+	'snow_monkey_entry_meta_items',
+	function() {
+		echo '<li class="c-meta__item c-meta__item--アイテム名">表示したいHTML</li>';
+	},
+	10,
+	1
+);
+```
+
+# Filter hooks一覧 （12項目）
 
 ## snow_monkey_child_pages_title
 ## snow_monkey_controller
-## snow_monkey_entry_meta_items
 ## snow_monkey_entry_summary_title_num_words
 ## snow_monkey_is_output_page_header
 ## snow_monkey_is_output_page_header_title
