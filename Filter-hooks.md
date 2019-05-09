@@ -747,11 +747,48 @@ add_filter(
 );
 ```
 
-# Filter hooks一覧 （6項目）
+## snow_monkey_layout
+
+表示させるレイアウトを設定します
+
+```
+/**
+ * @param $layout レイアウト名
+ * @return $layout レイアウト名
+ */
+add_filter(
+	'snow_monkey_layout',
+	function( $layout ) {
+		return 'one-column';
+	},
+	10
+);
+```
+
+## snow_monkey_view
+
+表示するビューを設定します
+
+```
+/**
+ * @param $view ビュー配列
+ * @return $view ビュー配列
+ */
+add_filter(
+	'snow_monkey_view',
+	function( $view ) {
+		return [
+			'slug' => 'templates/view/content',
+			'name' => 'post',
+		];
+	},
+	10
+);
+```
+
+# Filter hooks一覧 （4項目）
 
 ## snow_monkey_child_pages_title
 ## snow_monkey_controller
-## snow_monkey_layout
 ## snow_monkey_output_google_analytics
 ## snow_monkey_output_google_tag_manager
-## snow_monkey_view
