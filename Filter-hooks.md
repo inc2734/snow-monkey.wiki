@@ -1,5 +1,6 @@
 # Filter hooks 目次（準備中）
 
+[HTML コンポーネント挿入機能を有効化 snow_monkey_use_awesome_components](#snow_monkey_use_awesome_components)
 
 
 
