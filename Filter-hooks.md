@@ -91,26 +91,6 @@ add_filter(
 );
 ```
 
-## snow_monkey_member_post_active_post_types
-
-Snow Monkey Member Postに適用される投稿タイプを設定<br>
-( Snow Monkey Member Post プラグイン用 )
-
-```
-/**
- * @param array $active_post_types 現在適用されている投稿タイプ配列
- * @return array 適用する投稿タイプ配列
- */
-add_filter(
-	'snow_monkey_member_post_active_post_types',
-	function( $active_post_types ) {
-		// newsと言うカスタム投稿タイプを加える場合の例
-		$active_post_types[] = 'news';
-		return $active_post_types;
-	}
-);
-```
-
 ## snow_monkey_breadcrumbs
 
 パンくずの設定
