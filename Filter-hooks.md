@@ -14,7 +14,8 @@
 - [snow_monkey_blocks_pro （Snow Monkey BlocksのProブロックの使用許可を設定）](#snow_monkey_blocks_pro)
 - [snow_monkey_copyright （copyrightの記述を設定）](#snow_monkey_copyright)
 - [snow_monkey_get_template_part_args （テンプレートパーツの取得クエリを操作）](#snow_monkey_get_template_part_args)
-- [snow_monkey_get_template_part_$args['slug'] （該当のテンプレートパーツの出力を変更）](#snow_monkey_get_template_part_$args['slug'])
+- [snow_monkey_get_template_part_&lt;slug&gt; （該当のテンプレートパーツの出力を変更）](#snow_monkey_get_template_part_&lt;slug&gt;)
+- [snow_monkey_get_template_part_&lt;slug&gt;-&lt;name&gt; （該当のテンプレートパーツの出力を変更）](#snow_monkey_get_template_part_&lt;slug&gt;-&lt;name&gt;)
 - [snow_monkey_template_part_render （テンプレートパーツの最終出力を変更）](#snow_monkey_template_part_render)
 - [snow_monkey_design_skin_choices （デザインスキンの選択設定）](#snow_monkey_design_skin_choices)
 - [snow_monkey_prepend_footer （フッターの前にhtmlを挿入）](#snow_monkey_prepend_footer)
@@ -45,6 +46,7 @@
 - [snow_monkey_view （表示するビューを設定）](#snow_monkey_view)
 - [snow_monkey_child_pages_title （子ページのタイトルを設定）](#snow_monkey_child_pages_title)
 - [snow_monkey_controller （表示するコントローラーを設定）](#snow_monkey_controller)
+- [snow_monkey_social_nav_item （ソーシャルナビゲーションの各アイテム出力を変更）](#snow_monkey_social_nav_item)
 - [snow_monkey_output_google_analytics （Googleアナリティクスの出力を変更）](#snow_monkey_output_google_analytics)
 - [snow_monkey_output_google_tag_manager （Googleアナリティクスのタグマネージャーの出力を変更）](#snow_monkey_output_google_tag_manager)
 
@@ -280,11 +282,11 @@ add_filter(
 );
 ```
 
-## snow_monkey_get_template_part_$args['slug']
+## snow_monkey_get_template_part_&lt;slug&gt;
 
 該当のテンプレートパーツの出力を変更
 
-MEMO: フック名の$args['slug']の部分は、該当のテンプレートパーツのslug名となります。<br>
+MEMO: フック名の&lt;slug&gt;の部分は、該当のテンプレートパーツのslug名となります。<br>
 想定される使い方として、テンプレートの特定のHTMLを置換するなどに使います。（コードを参照）
 
 ```
@@ -296,6 +298,38 @@ add_action(
 	'snow_monkey_get_template_part_templates/view/404',
 	function( $name, $vars ) {
 		\Framework\Helper::get_template_part( 'templates/view/404' );
+		$html = ob_get_clean();
+		ob_start();
+		$html = mb_ereg_replace(
+			'書き換え前の文字列',
+			'書き換え後の文字列',
+			$html
+		);
+		echo $html;
+	},
+	10,
+	2
+);
+```
+
+## snow_monkey_get_template_part_&lt;slug&gt-&lt;name&gt;
+
+該当のテンプレートパーツの出力を変更
+
+※ Snow Monkey v6 ベータ３より追加
+
+MEMO: フック名の&lt;slug&gt;と&lt;name&gtの部分は、該当のテンプレートパーツのslug名、またはname名となります。<br>
+想定される使い方として、テンプレートの特定のHTMLを置換するなどに使います。（コードを参照）
+
+```
+/**
+ * @param $name テンプレート名
+ * @param $vars テンプレートへのリクエスト配列
+ */
+add_action(
+	'snow_monkey_get_template_part_template-parts/content/entry/header/header-post',
+	function( $name, $vars ) {
+		\Framework\Helper::get_template_part( 'template-parts/content/entry/header/header-post' );
 		$html = ob_get_clean();
 		ob_start();
 		$html = mb_ereg_replace(
@@ -808,6 +842,12 @@ add_filter(
 	10
 );
 ```
+
+## snow_monkey_social_nav_item
+
+ソーシャルナビゲーションの各アイテム出力を変更
+
+※ Snow Monkey v6 ベータ２より追加
 
 ## snow_monkey_child_pages_title
 
