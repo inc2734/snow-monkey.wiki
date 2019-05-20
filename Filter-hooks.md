@@ -329,7 +329,7 @@ MEMO: フック名の&lt;slug&gt;と&lt;name&gtの部分は、該当のテンプ
 add_action(
 	'snow_monkey_get_template_part_template-parts/content/entry/header/header-post',
 	function( $name, $vars ) {
-		\Framework\Helper::get_template_part( 'template-parts/content/entry/header/header-post' );
+		\Framework\Helper::get_template_part( 'template-parts/content/entry/header/header', 'post' );
 		$html = ob_get_clean();
 		ob_start();
 		$html = mb_ereg_replace(
