@@ -292,9 +292,9 @@ add_filter(
 
 ## snow_monkey_recent_posts_widget_args_&lt;$widget_id&gt;
 
-ウィジェット「Snow Monkey: 最近の投稿」の該当ウィジェットIDの取得クエリを操作する
+ウィジェット「Snow Monkey: 最近の投稿」の該当ウィジェット ID の取得クエリを操作する
 
-MEMO: $widget_idはウィジェットIDとなります。
+MEMO: `$widget_id` はウィジェット ID となります。
 
 ```
 /**
@@ -302,7 +302,7 @@ MEMO: $widget_idはウィジェットIDとなります。
  * @return $args 取得クエリ
  */
 add_filter(
-	'snow_monkey_recent_posts_widget_args_$widget_id',
+	'snow_monkey_recent_posts_widget_args_12345',
 	function( $args ) {
 		// 該当ウィジェットIDの、カスタム投稿（news）を最新の記事に含める例
 		$args['post_type'] = [ 'post', 'news' ];
