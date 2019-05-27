@@ -99,13 +99,13 @@ add_filter(
 ## snow_monkey_template_part_root
 
 テンプレートのルートディレクトリを設定<br>
-( 5.3.1以降、非推奨。後述のsnow_monkey_template_part_root_hierarchyに移行 ）
+( 5.3.1以降、非推奨。後述の `snow_monkey_template_part_root_hierarchy` に移行 ）
 
 MEMO:<br>
 テンプレートのルートディレクトリとして参照する。<br>
 対象のルートディレクトリに対象のテンプレートファイルがある場合はそれを読み込む。<br>
 無ければ、テーマから読み込む。<br>
-なお、このFilter hookが複数使用された場合は、優先度が最も低いものの結果がルートディレクトリに設定される。<br>
+なお、このフィルターフックが複数使用された場合は、優先度が最も低いものの結果がルートディレクトリに設定される。<br>
 
 ```
 /**
@@ -137,7 +137,7 @@ MEMO:<br>
 すべてがない場合、テーマから読み込む。<br>
 <br>
 ルートディレクトリが重複した場合は並びの若い順に一意性を保つ。<br>
-なお、このFilter hookが複数使用された場合は、優先度が最も低いものの結果が最終的に設定される。<br>
+なお、このフィルターフックが複数使用された場合は、優先度が最も低いものの結果が最終的に設定される。<br>
 
 ```
 /**
@@ -163,7 +163,7 @@ add_filter(
 Googleアドセンスの設定
 
 MEMO:<br>
-広告を表示したくない場合には、returnで値を返却しない形で使用する。
+広告を表示したくない場合には、`return` で値を返却しない形で使用する。
 
 ```
 /**
@@ -180,7 +180,7 @@ add_filter(
 
 ## snow_monkey_blocks_pro
 
-別プラグインのSnow Monkey BlocksのProブロックの使用許可を設定する<br>
+別プラグインの Snow Monkey Blocks の Pro ブロックの使用許可を設定する<br>
 (内部用な為、使用は非推奨)
 
 ```
@@ -193,8 +193,8 @@ copyrightの記述を設定する<br>
 (内部用な為、使用できません)
 
 MEMO: 5.4.8 現在、内部のみ使用可能。外部設定しても動作はしません。<br>
-理由としては、copyrightについてはカスタマイザーで設定する事が推奨される為。<br>
-app/setup/copyright.phpにて最優先な取得を行われています。
+理由としては、copyright についてはカスタマイザーで設定する事が推奨される為。<br>
+`app/setup/copyright.php` にて最優先な取得を行われています。
 
 ```
 add_filter(
@@ -211,7 +211,7 @@ add_filter(
 
 テンプレートパーツの取得クエリを操作する
 
-MEMO: 特定のテンプレートパーツ内のフックの追加や削除は、$args['slug']などで判定し、このフックで削除します。
+MEMO: 特定のテンプレートパーツ内のフックの追加や削除は、`$args['slug']` などで判定し、このフックで削除します。
 
 ```
 /**
@@ -317,7 +317,7 @@ add_filter(
 
 ページヘッダーの画像URLを設定
 
-MEMO: 適当な画像のURLを返すと表示されるようになり、nullなどであれば表示されないようになる。
+MEMO: 適当な画像の URL を返すと表示されるようになり、`null` などであれば表示されないようになる。
 
 ```
 /**
@@ -335,7 +335,7 @@ add_filter(
 ## snow_monkey_page_header_image_url
 
 5.6.1現在、廃止予定フック<br>
-前述のsnow_monkey_pre_page_header_image_urlへ変更されました。<br>
+前述の `snow_monkey_pre_page_header_image_url` へ変更されました。<br>
 使い方などは、そちらをご確認ください。
 
 ## snow_monkey_content_width
@@ -364,7 +364,7 @@ add_filter(
 ページヘッダータイトルの表示の有効 / 無効を設定する
 
 MEMO: ページヘッダータイトルとは、カスタマイザー設定の「デザイン」→「投稿ページ設定」→「アイキャッチ画像」の「ページヘッダーの上にタイトルを表示」などを有効にした際に表示されるタイトルの事です。<br>
-こちらの設定値より、後述の「snow_monkey_is_output_page_header」フックの設定値が優先されます。
+こちらの設定値より、後述の `snow_monkey_is_output_page_header` フックの設定値が優先されます。
 
 ```
 /**
@@ -386,7 +386,7 @@ add_filter(
 ページヘッダーの表示の有効 / 無効を設定する
 
 MEMO: ページヘッダーとは、カスタマイザー設定の「デザイン」→「投稿ページ設定」→「アイキャッチ画像」を「ページヘッダー」などで有効にした際に表示されるコンテンツです。<br>
-前述の「snow_monkey_is_output_page_header_title」フックの設定値より、こちらが優先されます。
+前述の `snow_monkey_is_output_page_header_title` フックの設定値より、こちらが優先されます。
 
 ```
 /**
@@ -407,7 +407,7 @@ add_filter(
 
 ページヘッダータイトルを設定する
 
-MEMO: ページヘッダータイトルについては、前述「snow_monkey_is_output_page_header_title」を参照。
+MEMO: ページヘッダータイトルについては、前述 `snow_monkey_is_output_page_header_title` を参照。
 
 ```
 /**
@@ -428,8 +428,8 @@ add_filter(
 
 ページヘッダー内のアイキャッチ画像サイズを設定
 
-MEMO: デフォルトの設定値はSnow Monkeyで追加されたxlargeとなります。<br>
-WordPress管理画面内の「設定」→「メディア」で標準で用意されている「サムネイル（thumbnail）、中（medium）、大（large）」が変更値として使用可。
+MEMO: デフォルトの設定値は Snow Monkey で追加された `xlarge` となります。<br>
+WordPress 管理画面内の「設定」→「メディア」で標準で用意されている「サムネイル（thumbnail）、中（medium）、大（large）」が変更値として使用可。
 
 ```
 /**
