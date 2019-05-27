@@ -155,7 +155,7 @@ add_action(
 
 サイドバーの最初に HTML を挿入する
 
-MEMO: サイドバーの&lt;aside&gt;の後に挿入される。
+MEMO: サイドバーの `aside` の後に挿入される。
 
 ```
 add_action(
@@ -172,7 +172,7 @@ add_action(
 
 サイドバーの最後に HTML を挿入する
 
-MEMO: サイドバーの&lt;/aside&gt;の前に挿入される。
+MEMO: サイドバーの `</aside>` の前に挿入される。
 
 ```
 add_action(
