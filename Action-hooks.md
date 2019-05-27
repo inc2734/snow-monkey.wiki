@@ -71,7 +71,7 @@ add_action(
 
 該当のテンプレートパーツの出力を変更
 
-MEMO: フック名の `&lt;slug&gt;` の部分は、該当のテンプレートパーツの `slug` となります。<br>
+MEMO: フック名の `<slug>` の部分は、該当のテンプレートパーツの `slug` となります。<br>
 想定される使い方として、テンプレートの出力 HTML を定義するなどに使います。（コードを参照）
 
 ```
@@ -121,7 +121,7 @@ add_action(
 
 フッターの前に HTML を挿入する
 
-MEMO: 位置的には、`&lt;footer&gt;` の後（ソーシャルナビの前）となる。
+MEMO: 位置的には、`<footer>` の後（ソーシャルナビの前）となる。
 
 ```
 add_action(
@@ -138,7 +138,7 @@ add_action(
 
 フッターの後に HTML を挿入する
 
-MEMO: 位置的には、 `&lt;/footer&gt;` の前。コピーライトの上（正しくはページトップの前）となる。
+MEMO: 位置的には、 `</footer>` の前。コピーライトの上（正しくはページトップの前）となる。
 
 ```
 add_action(
@@ -206,7 +206,7 @@ add_action(
 
 メインコンテンツ前に HTML を追加
 
-MEMO: `&lt;manin&gt;` の後に追加される。
+MEMO: `<manin>` の後に追加される。
 
 ```
 add_action(
@@ -223,7 +223,7 @@ add_action(
 
 メインコンテンツ後に HTML を追加
 
-MEMO: `&lt;/manin&gt;` の前に追加される。
+MEMO: `</main>` の前に追加される。
 
 ```
 add_action(
@@ -240,7 +240,7 @@ add_action(
 
 コンテンツの先頭に HTML を追加
 
-MEMO: `&lt;div class="l-contents" role="document"&gt;` の後に追加される。
+MEMO: `<div class="l-contents" role="document">` の後に追加される。
 位置としてはお知らせバーの上辺りになります。
 
 ```
@@ -258,7 +258,7 @@ add_action(
 
 コンテンツの最終に HTML を追加
 
-MEMO: `&lt;div class="l-contents" role="document"&gt;` の閉じタグ前に追加される。<br>
+MEMO: `<div class="l-contents" role="document">` の閉じタグ前に追加される。<br>
 位置としては、ソーシャルナビを含む、フッター表示の前です。
 
 ```
@@ -345,7 +345,7 @@ add_action(
 投稿の概要要素(entry_meta)を追加する
 
 MEMO: 投稿の概要要素とは、投稿記事タイトル下の「投稿日時、更新日時、投稿者名、カテゴリ」などの要素を指します。<br>
-`&lt;ul&gt;` 要素内に書かれているフックな為、`&lt;li&gt;` から記述する必要があります。（5.6.1現在）<br>
+`<ul>` 要素内に書かれているフックな為、`<li>` から記述する必要があります。（5.6.1現在）<br>
 各優先度によって表示される位置が異なります。（下記の数値位置は、5.6.1現在）<br>
 
 - 1〜10 : 先頭
