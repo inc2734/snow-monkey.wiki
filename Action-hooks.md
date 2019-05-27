@@ -82,15 +82,9 @@ MEMO: フック名の&lt;slug&gt;の部分は、該当のテンプレートパ�
 add_action(
 	'snow_monkey_get_template_part_templates/view/404',
 	function( $name, $vars ) {
-		\Framework\Helper::get_template_part( 'templates/view/404' );
-		$html = ob_get_clean();
-		ob_start();
-		$html = str_replace(
-			'書き換え前の文字列',
-			'書き換え後の文字列',
-			$html
-		);
-		echo $html;
+		?>
+		表示したい HTML 文字列
+		<?php
 	},
 	10,
 	2
@@ -114,15 +108,9 @@ MEMO: フック名の&lt;slug&gt;と&lt;name&gt;の部分は、該当のテン�
 add_action(
 	'snow_monkey_get_template_part_template-parts/content/entry/header/header-post',
 	function( $name, $vars ) {
-		\Framework\Helper::get_template_part( 'template-parts/content/entry/header/header', 'post' );
-		$html = ob_get_clean();
-		ob_start();
-		$html = str_replace(
-			'書き換え前の文字列',
-			'書き換え後の文字列',
-			$html
-		);
-		echo $html;
+		?>
+		表示したい HTML 文字列
+		<?php
 	},
 	10,
 	2
