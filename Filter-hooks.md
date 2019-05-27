@@ -14,7 +14,7 @@
 - [snow_monkey_template_part_render （テンプレートパーツの最終出力を変更）](#snow_monkey_template_part_render)
 - [snow_monkey_design_skin_choices （デザインスキンの選択設定）](#snow_monkey_design_skin_choices)
 - [snow_monkey_recent_posts_widget_args （ウィジェット「Snow Monkey: 最近の投稿」の取得クエリを操作）](#snow_monkey_recent_posts_widget_args)
-- [snow_monkey_recent_posts_widget_args_$widget_id （ウィジェット「Snow Monkey: 最近の投稿」の該当ウィジェットIDの取得クエリを操作）](#snow_monkey_recent_posts_widget_args_$widget_id)
+- [snow_monkey_recent_posts_widget_args_&lt;$widget_id&gt; （ウィジェット「Snow Monkey: 最近の投稿」の該当ウィジェットIDの取得クエリを操作）](#snow_monkey_recent_posts_widget_args_widget_id)
 - [snow_monkey_pre_page_header_image_url （ページヘッダーの画像URLを設定）](#snow_monkey_pre_page_header_image_url)
 - [snow_monkey_page_header_image_url（ページヘッダーの画像URLを設定 - 廃止予定）](#snow_monkey_page_header_image_url)
 - [snow_monkey_content_width （コンテンツの横幅を設定する）](#snow_monkey_content_width)
@@ -290,7 +290,7 @@ add_filter(
 );
 ```
 
-## snow_monkey_recent_posts_widget_args_$widget_id
+## snow_monkey_recent_posts_widget_args_&lt;$widget_id&gt;
 
 ウィジェット「Snow Monkey: 最近の投稿」の該当ウィジェットIDの取得クエリを操作する
 
