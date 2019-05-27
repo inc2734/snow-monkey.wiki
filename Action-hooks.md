@@ -2,7 +2,7 @@
 
 - [snow_monkey_prepend_drawer_nav （ドロワーナビゲーション内メニュー前に HTML を表示）](#snow_monkey_prepend_drawer_nav)
 - [snow_monkey_append_drawer_nav （ドロワーナビゲーション内メニュー後に HTML を表示）](#snow_monkey_append_drawer_nav)
-- [snow_monkey_prepend_body （`&lt;body&gt;` の直後に HTML を表示）](#snow_monkey_prepend_body)
+- [snow_monkey_prepend_body （`<body>` の直後に HTML を表示）](#snow_monkey_prepend_body)
 - [snow_monkey_get_template_part_&lt;slug&gt; （該当のテンプレートパーツの出力を変更）](#snow_monkey_get_template_part_slug)
 - [snow_monkey_get_template_part_&lt;slug&gt;-&lt;name&gt; （該当のテンプレートパーツの出力を変更）](#snow_monkey_get_template_part_slug-name)
 - [snow_monkey_prepend_footer （フッターの前に HTML を挿入）](#snow_monkey_prepend_footer)
@@ -97,7 +97,7 @@ add_action(
 
 ※ Snow Monkey v6 ベータ３より追加
 
-MEMO: フック名の `&lt;slug&gt;と&lt;name&gt;` の部分は、該当のテンプレートパーツの `slug`、または `name` となります。<br>
+MEMO: フック名の `<slug>` と `<name>` の部分は、該当のテンプレートパーツの `slug`、または `name` となります。<br>
 想定される使い方として、テンプレートの出力 HTML を定義するなどに使います。（コードを参照）
 
 ```
