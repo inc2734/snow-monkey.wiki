@@ -200,9 +200,7 @@ MEMO: 5.4.8 現在、内部のみ使用可能。外部設定しても動作は�
 add_filter(
 	'snow_monkey_copyright',
 	function( $value ) {
-		?>
-		表示したい HTML 文字列
-		<?php
+		return '表示したい HTML 文字列';
 	}
 );
 ```
