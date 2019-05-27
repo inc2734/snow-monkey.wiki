@@ -103,7 +103,7 @@ add_action(
 
 ※ Snow Monkey v6 ベータ３より追加
 
-MEMO: フック名の&lt;slug&gt;と&lt;name&gtの部分は、該当のテンプレートパーツのslug名、またはname名となります。<br>
+MEMO: フック名の&lt;slug&gt;と&lt;name&gt;の部分は、該当のテンプレートパーツのslug名、またはname名となります。<br>
 想定される使い方として、テンプレートの特定のHTMLを置換するなどに使います。（コードを参照）
 
 ```
