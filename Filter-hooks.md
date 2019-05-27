@@ -199,13 +199,15 @@ add_filter(
 
 ## snow_monkey_prepend_drawer_nav
 
-ドロワーナビゲーション内メニュー前にHTMLを表示
+ドロワーナビゲーション内メニュー前に HTML を表示
 
 ```
 add_action(
 	'snow_monkey_prepend_drawer_nav',
 	function() {
-		echo '表示したいhtml文字列';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -218,7 +220,9 @@ add_action(
 add_action(
 	'snow_monkey_append_drawer_nav',
 	function() {
-		echo '表示したいhtml文字列';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -227,11 +231,15 @@ add_action(
 
 bodyタグの直後にHTMLを表示させる
 
+※ Snow Monkey 5.6.0 以上 + WordPress 5.2 以上の場合は `wp_body_open` を推奨
+
 ```
 add_action(
 	'snow_monkey_prepend_body',
 	function() {
-		echo '表示させたいhtml文字列';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -258,7 +266,9 @@ app/setup/copyright.phpにて最優先な取得を行われています。
 add_filter(
 	'snow_monkey_copyright',
 	function( $value ) {
-		return '表示させたいhtml文字列';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -300,7 +310,7 @@ add_action(
 		\Framework\Helper::get_template_part( 'templates/view/404' );
 		$html = ob_get_clean();
 		ob_start();
-		$html = mb_ereg_replace(
+		$html = str_replace(
 			'書き換え前の文字列',
 			'書き換え後の文字列',
 			$html
@@ -332,7 +342,7 @@ add_action(
 		\Framework\Helper::get_template_part( 'template-parts/content/entry/header/header', 'post' );
 		$html = ob_get_clean();
 		ob_start();
-		$html = mb_ereg_replace(
+		$html = str_replace(
 			'書き換え前の文字列',
 			'書き換え後の文字列',
 			$html
@@ -355,10 +365,15 @@ add_action(
  * @param $vars テンプレートパーツの名前
  * @param $vars テンプレートパーツのリクエスト配列
  */
-add_action(
+add_filter(
 	'snow_monkey_template_part_render',
 	function( $html, $slug, $name, $vars ) {
-		echo $html;
+		$html = str_replace(
+			'書き換え前の文字列',
+			'書き換え後の文字列',
+			$html
+		);
+		return $html;
 	},
 	10,
 	4
@@ -396,7 +411,9 @@ MEMO: 位置的には、&lt;footer&gt;タグの後（ソーシャルナビの前
 add_action(
 	'snow_monkey_prepend_footer',
 	function() {
-		echo '表示させたいhtml文字列';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -411,7 +428,9 @@ MEMO: 位置的には、&lt;/footer&gt;タグの前。コピーライトの上�
 add_action(
 	'snow_monkey_append_footer',
 	function() {
-		echo '表示させたいhtml文字列';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -426,7 +445,9 @@ MEMO: サイドバーの&lt;aside&gt;の後に挿入される。
 add_action(
 	'snow_monkey_prepend_sidebar',
 	function() {
-		echo '表示させたいhtml文字列';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -441,7 +462,9 @@ MEMO: サイドバーの&lt;/aside&gt;の前に挿入される。
 add_action(
 	'snow_monkey_append_sidebar',
 	function() {
-		echo '表示させたいhtml文字列';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -538,7 +561,9 @@ MEMO: &lt;manin&gt;の後に追加される。
 add_action(
 	'snow_monkey_prepend_main',
 	function() {
-		echo '表示したいHTML';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -553,7 +578,9 @@ MEMO: &lt;/manin&gt;の前に追加される。
 add_action(
 	'snow_monkey_append_main',
 	function() {
-		echo '表示したいHTML';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -569,7 +596,9 @@ MEMO: &lt;div class="l-contents" role="document"&gt;の後に追加される。
 add_action(
 	'snow_monkey_prepend_contents',
 	function() {
-		echo '表示したいHTML';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -585,7 +614,9 @@ MEMO: &lt;div class="l-contents" role="document"&gt;の閉じタグ前に追加�
 add_action(
 	'snow_monkey_prepend_contents',
 	function() {
-		echo '表示したいHTML';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -600,7 +631,9 @@ MEMO: 位置としては、パンくずをコンテンツの上と設定して�
 add_action(
 	'snow_monkey_before_contents_inner',
 	function() {
-		echo '表示したいHTML';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -615,7 +648,9 @@ MEMO: 位置としては、パンくずをコンテンツの下と設定して�
 add_action(
 	'snow_monkey_after_contents_inner',
 	function() {
-		echo '表示したいHTML';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -630,7 +665,9 @@ MEMO: 投稿や固定ページであれば、投稿本文、または固定ペ�
 add_action(
 	'snow_monkey_before_entry_content',
 	function() {
-		echo '表示したいHTML';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -645,7 +682,9 @@ MEMO: 投稿や固定ページであれば、投稿本文、または固定ペ�
 add_action(
 	'snow_monkey_after_entry_content',
 	function() {
-		echo '表示したいHTML';
+		?>
+		表示したい HTML 文字列
+		<?php
 	}
 );
 ```
@@ -689,7 +728,9 @@ MEMO: 投稿の概要要素とは、投稿記事タイトル下の「投稿日�
 add_action(
 	'snow_monkey_entry_meta_items',
 	function() {
-		echo '<li class="c-meta__item c-meta__item--アイテム名">表示したいHTML</li>';
+		?>
+		<li class="c-meta__item c-meta__item--アイテム名">表示したいHTML</li>
+		<?php
 	},
 	10,
 	1
