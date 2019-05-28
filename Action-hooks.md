@@ -102,15 +102,12 @@ MEMO: フック名の `<slug>` と `<name>` の部分は、該当のテンプレ
 
 ```
 /**
- * @param $name テンプレート名
  * @param $vars テンプレートへのリクエスト配列
  */
 add_action(
 	'snow_monkey_get_template_part_template-parts/content/entry/header/header-post',
-	function( $name, $vars ) {
-		?>
-		表示したい HTML 文字列
-		<?php
+	function( $vars ) {
+		echo 表示したいHTML文字列;
 	},
 	10,
 	2
