@@ -107,10 +107,11 @@ MEMO: フック名の `<slug>` と `<name>` の部分は、該当のテンプレ
 add_action(
 	'snow_monkey_get_template_part_template-parts/content/entry/header/header-post',
 	function( $vars ) {
-		echo 表示したいHTML文字列;
+		?>
+		表示したい HTML 文字列
+		<?php
 	},
-	10,
-	2
+	10
 );
 ```
 
