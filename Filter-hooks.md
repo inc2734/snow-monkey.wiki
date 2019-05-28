@@ -506,9 +506,30 @@ add_filter(
 
 ## snow_monkey_social_nav_item
 
-ソーシャルナビゲーションの各アイテム出力を変更
+ソーシャルナビゲーションの各メニュー項目の出力を変更
 
 ※ Snow Monkey v6 ベータ２より追加
+
+```
+/**
+ * @param $new_item_output 表示される各メニュー項目のaリンクタグ
+ * @param $item_output 出力されるメニュー項目
+ * @param $args ソーシャルナビゲーションの要素配列
+ * @return $new_item_output 表示される各メニュー項目のaリンクタグ
+ */
+add_filter(
+	'snow_monkey_social_nav_item',
+	function( $new_item_output, $item_output, $args ) {
+		// itunes.apple.comを含むURLをApp Storeアイコンに変更するサンプル
+		if ( false !== strpos( $item_output, 'itunes.apple.com' ) ) {
+			$new_item_output = str_replace( $args->link_before, '<i class="fab fa-app-store"></i>' . $args->link_before, $item_output );
+		}
+		return $new_item_output;
+	},
+	10,
+	3
+);
+```
 
 ## snow_monkey_child_pages_title
 
