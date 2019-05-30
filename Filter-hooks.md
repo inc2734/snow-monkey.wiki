@@ -118,7 +118,7 @@ MEMO:<br>
 add_filter(
 	'snow_monkey_template_part_root',
 	function( $root, $slug, $name, $vars ) {
-		return __DIR__ . '/templates';
+		return __DIR__ . '/template_root';
 	},
 	10,
 	4
@@ -150,7 +150,7 @@ MEMO:<br>
 add_filter(
 	'snow_monkey_template_part_root_hierarchy',
 	function( $hierarchy, $slug, $name, $vars ) {
-		$hierarchy[] = __DIR__ . '/templates';
+		$hierarchy[] = __DIR__ . '/template_root';
 		return $hierarchy;
 	},
 	10,
