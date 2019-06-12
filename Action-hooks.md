@@ -19,6 +19,8 @@
 - [snow_monkey_before_entry_content （エントリーコンテンツの先頭に HTML を追加する）](#snow_monkey_before_entry_content)
 - [snow_monkey_after_entry_content （エントリーコンテンツの最終に HTML を追加する）](#snow_monkey_after_entry_content)
 - [snow_monkey_entry_meta_items （投稿の概要要素(entry_meta)を追加する）](#snow_monkey_entry_meta_items)
+- [snow_monkey_pre_load_customizer （カスタマイザー用ファイルが読み込まれる直前)](#snow_monkey_pre_load_customizer)
+- [snow_monkey_post_load_customizer （カスタマイザー用ファイルが読み込まれた直後)](#snow_monkey_post_load_customizer)
 
 ## snow_monkey_prepend_drawer_nav
 
@@ -364,3 +366,7 @@ add_action(
 	1
 );
 ```
+
+## snow_monkey_pre_load_customizer
+
+## snow_monkey_post_load_customizer
