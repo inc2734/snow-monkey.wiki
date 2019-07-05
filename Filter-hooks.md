@@ -232,7 +232,7 @@ add_filter(
 /**
  * @param $html テンプレートパーツの出力HTML
  * @param $slug テンプレートパーツのslug
- * @param $vars テンプレートパーツの名前
+ * @param $name テンプレートパーツの名前
  * @param $vars テンプレートパーツのリクエスト配列
  */
 add_filter(
