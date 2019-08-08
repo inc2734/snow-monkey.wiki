@@ -551,3 +551,22 @@ Googleアナリティクスのタグマネージャーの出力を変更しま�
 ## snow_monkey_nav_menu_item_title_show_description
 
 メニュー項目に説明を表示するかどうか
+
+Snow Monkey v7.9.0より追加
+
+```
+/**
+ * @param $show_description 説明が表示される場合、true
+ * @param $depth 該当の断層
+ * @param $menu_location メニューの位置（slug）
+ * @return $show_description 説明を表示する場合、true
+ */
+add_filter(
+	'snow_monkey_nav_menu_item_title_show_description',
+	function( $show_description, $depth, $menu_location ) {
+		return $show_description;
+	},
+	10,
+	3
+);
+```
