@@ -30,6 +30,7 @@
 - [snow_monkey_social_nav_item （ソーシャルナビゲーションの各アイテム出力を変更）](#snow_monkey_social_nav_item)
 - [snow_monkey_output_google_analytics （Googleアナリティクスの出力を変更）](#snow_monkey_output_google_analytics)
 - [snow_monkey_output_google_tag_manager （Googleアナリティクスのタグマネージャーの出力を変更）](#snow_monkey_output_google_tag_manager)
+- [snow_monkey_nav_menu_item_title_show_description （メニュー項目に説明を表示するかどうか）](#snow_monkey_nav_menu_item_title_show_description)
 
 # Filter hooks リファレンス
 
@@ -546,3 +547,7 @@ Googleアナリティクスの出力を変更します
 ## snow_monkey_output_google_tag_manager
 
 Googleアナリティクスのタグマネージャーの出力を変更します
+
+## snow_monkey_nav_menu_item_title_show_description
+
+メニュー項目に説明を表示するかどうか
