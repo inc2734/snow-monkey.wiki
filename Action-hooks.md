@@ -206,7 +206,7 @@ add_action(
 
 メインコンテンツ前に HTML を追加
 
-MEMO: `<manin>` の後に追加される。
+MEMO: `<main>` の後に追加される。
 
 ```
 add_action(
