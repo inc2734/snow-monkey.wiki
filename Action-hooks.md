@@ -21,6 +21,8 @@
 - [snow_monkey_entry_meta_items （投稿の概要要素(entry_meta)を追加する）](#snow_monkey_entry_meta_items)
 - [snow_monkey_pre_load_customizer （カスタマイザー用ファイルが読み込まれる直前)](#snow_monkey_pre_load_customizer)
 - [snow_monkey_post_load_customizer （カスタマイザー用ファイルが読み込まれた直後)](#snow_monkey_post_load_customizer)
+- [snow_monkey_wp_awesome_widgets_view_$lt;slug&gt; (ウィジェットの HTML を関数内で定義)](#snow_monkey_wp_awesome_widgets_view_slug)
+- [snow_monkey_wp_awesome_widgets_view_&lt;slug&gt;-&lt;name&gt; (ウィジェットの HTML を関数内で定義)](#snow_monkey_wp_awesome_widgets_view_slug-name)
 
 ## snow_monkey_prepend_drawer_nav
 
