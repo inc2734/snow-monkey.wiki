@@ -31,6 +31,13 @@
 - [snow_monkey_output_google_analytics （Googleアナリティクスの出力を変更）](#snow_monkey_output_google_analytics)
 - [snow_monkey_output_google_tag_manager （Googleアナリティクスのタグマネージャーの出力を変更）](#snow_monkey_output_google_tag_manager)
 - [snow_monkey_nav_menu_item_title_show_description （メニュー項目に説明を表示するかどうか）](#snow_monkey_nav_menu_item_title_show_description)
+- [snow_monkey_oembed_blog_card_block_editor_template (エディター上に表示されるブログカードの HTML をカスタマイズ)](#snow_monkey_oembed_blog_card_block_editor_template)
+- [snow_monkey_oembed_blog_card_loading_template (キャッシュの有効期限が切れた場合に表示されるブログカードの HTML をカスタマイズ)](#snow_monkey_oembed_blog_card_loading_template)
+- [snow_monkey_oembed_blog_card_url_template (参照先ページから正しく情報が取得できなかった場合に表示されるブログカードの HTML をカスタマイズ)](#snow_monkey_oembed_blog_card_url_template)
+- [snow_monkey_oembed_blog_card_template (ブログカードの HTML をカスタマイズ)](#snow_monkey_oembed_blog_card_template)
+- [snow_monkey_wp_awesome_widgets_view_hierarchy (ウィジェットのテンプレートを格納するテンプレートルートを追加)](#snow_monkey_wp_awesome_widgets_view_hierarchy)
+- [snow_monkey_wp_awesome_widgets_view_args](#snow_monkey_wp_awesome_widgets_view_args)
+- [snow_monkey_wp_awesome_widgets_view_render （ウィジェットの HTML をカスタマイズ）](#snow_monkey_wp_awesome_widgets_view_render)
 
 # Filter hooks リファレンス
 
