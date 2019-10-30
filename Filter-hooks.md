@@ -570,3 +570,202 @@ add_filter(
 	3
 );
 ```
+
+## snow_monkey_oembed_blog_card_block_editor_template
+
+エディター上に表示されるブログカードの HTML をカスタマイズできます。
+
+```
+/**
+ * @since 8.0.0
+ * @param string $template
+ * @param string $url
+ * @return string
+ */
+add_filter(
+	'snow_monkey_oembed_blog_card_block_editor_template',
+	function( $template, $url ) {
+		return $template;
+	},
+	10,
+	2
+);
+```
+
+## snow_monkey_oembed_blog_card_loading_template
+
+ブログカードは、表示のたびに参照先ページの情報を取得すると速度がおそくなったり参照先ページに負荷をかけることになるため、一度取得した情報を一定時間キャッシュするようになっています。
+
+キャッシュの有効期限が切れた場合に表示されるブログカードの HTML をカスタマイズできます。
+
+※ただし、`.js-wp-oembed-blog-card`、`.js-wp-oembed-blog-card__link` がないと正しく動作しない場合があるので注意してください。
+
+```
+/**
+ * @since 8.0.0
+ * @param string $template
+ * @param string $url
+ * @return string
+ */
+add_filter(
+	'snow_monkey_oembed_blog_card_loading_template',
+	function( $template, $url ) {
+		ob_start();
+		?>
+		<div class="js-wp-oembed-blog-card">
+			<a class="js-wp-oembed-blog-card__link" href="%1$s" target="%2$s">%1$s</a>
+		</div>
+		<?php
+		return ob_get_clean();
+	},
+	10,
+	2
+);
+```
+
+## snow_monkey_oembed_blog_card_url_template
+
+参照先ページから正しく情報が取得できなかった場合に表示されるブログカードの HTML をカスタマイズできます。
+
+```
+/**
+ * @since 8.0.0
+ * @param string $template
+ * @param string $url
+ * @return string
+ */
+add_filter(
+	'snow_monkey_oembed_blog_card_url_template',
+	function( $template, $url ) {
+		return $template;
+	},
+	10,
+	2
+);
+```
+
+## snow_monkey_oembed_blog_card_template
+
+ブログカードの HTML をカスタマイズできます。
+
+```
+/**
+ * @since 8.0.0
+ * @param string $template
+ * @param array $cache
+ * @return string
+ */
+add_filter(
+	'snow_monkey_oembed_blog_card_template',
+	function( $template, $cache ) {
+		return $template;
+	},
+	10,
+	2
+);
+```
+
+## snow_monkey_wp_awesome_widgets_view_hierarchy
+
+ウィジェットのテンプレートを格納するテンプレートルートを追加します。ウィジェットのテンプレートを読み込むときに、`$hierarchy` を上から順に探索していき、見つかったテンプレートが使用されます。
+
+```
+/**
+ * @since 8.0.0
+ * @param array $hierarchy
+ * @param string $slug e.g. slider, recent-posts, etc...
+ * @param null $name
+ * @param array $vars
+ */
+add_filter(
+	'snow_monkey_wp_awesome_widgets_view_hierarchy',
+	function( $hierarchy, $slug, $name, $vars ) {
+		return array_merge(
+			[ __DIR__ . '/templates' ],
+			$hierarchy
+		);
+	},
+	10,
+	4
+);
+```
+
+## snow_monkey_wp_awesome_widgets_view_args
+
+```
+/**
+ * @since 8.0.0
+ * @param array $args
+ *  @var string $slug
+ *  @var string $name
+ *  @var array $vars
+ * @param array
+ */
+add_filter(
+	'snow_monkey_wp_awesome_widgets_view_args',
+	function( $args ) {
+		return $args;
+	}
+);
+```
+
+## snow_monkey_wp_awesome_widgets_view_&lt;slug&gt;
+
+ウィジェットの HTML を関数内で定義できます。
+
+```
+/**
+ * @param string $name
+ * @param array $vars
+ */
+add_action(
+	'snow_monkey_wp_awesome_widgets_view_<slug>',
+	function( $name, $vars ) {
+		?>
+		HTML
+		<?php
+	},
+	10,
+	2
+);
+```
+
+## snow_monkey_wp_awesome_widgets_view_&lt;slug&gt;-&lt;name&gt;
+
+ウィジェットの HTML を関数内で定義できます。
+
+```
+/**
+ * @param array $vars
+ */
+add_action(
+	'snow_monkey_wp_awesome_widgets_view_<slug>-<name>',
+	function( $vars ) {
+		?>
+		HTML
+		<?php
+	}
+);
+```
+
+## snow_monkey_wp_awesome_widgets_view_render
+
+ウィジェットの HTML をカスタマイズできます。
+
+```
+/**
+ * @param string $html
+ * @param string $slug
+ * @param string $name
+ * @param array $vars
+ * @return string
+ */
+add_filter(
+	'snow_monkey_wp_awesome_widgets_view_render',
+	function( $html, $slug, $name, $vars ) {
+		return $html;
+	},
+	10,
+	4
+);
+```
