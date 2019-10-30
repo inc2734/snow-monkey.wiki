@@ -709,45 +709,6 @@ add_filter(
 );
 ```
 
-## snow_monkey_wp_awesome_widgets_view_&lt;slug&gt;
-
-ウィジェットの HTML を関数内で定義できます。
-
-```
-/**
- * @param string $name
- * @param array $vars
- */
-add_action(
-	'snow_monkey_wp_awesome_widgets_view_<slug>',
-	function( $name, $vars ) {
-		?>
-		HTML
-		<?php
-	},
-	10,
-	2
-);
-```
-
-## snow_monkey_wp_awesome_widgets_view_&lt;slug&gt;-&lt;name&gt;
-
-ウィジェットの HTML を関数内で定義できます。
-
-```
-/**
- * @param array $vars
- */
-add_action(
-	'snow_monkey_wp_awesome_widgets_view_<slug>-<name>',
-	function( $vars ) {
-		?>
-		HTML
-		<?php
-	}
-);
-```
-
 ## snow_monkey_wp_awesome_widgets_view_render
 
 ウィジェットの HTML をカスタマイズできます。
