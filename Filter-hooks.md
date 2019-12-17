@@ -38,7 +38,7 @@
 - [snow_monkey_wp_awesome_widgets_view_hierarchy (ウィジェットのテンプレートを格納するテンプレートルートを追加)](#snow_monkey_wp_awesome_widgets_view_hierarchy)
 - [snow_monkey_wp_awesome_widgets_view_args](#snow_monkey_wp_awesome_widgets_view_args)
 - [snow_monkey_wp_awesome_widgets_view_render （ウィジェットの HTML をカスタマイズ）](#snow_monkey_wp_awesome_widgets_view_render)
-- [snow_monkey_use_auto_logo_size （ロゴの自動サイズ指定の有効/無効）](#snow_monkey_use_auto_logo_size)
+- [snow_monkey_use_auto_custom_logo_size （ロゴの自動サイズ指定の有効/無効）](#snow_monkey_use_auto_custom_logo_size)
 
 # Filter hooks リファレンス
 
@@ -739,7 +739,7 @@ add_filter(
 );
 ```
 
-## snow_monkey_use_auto_logo_size
+## snow_monkey_use_auto_custom_logo_size
 
 デフォルトでは、ロゴサイズはカスタマイザー → デザイン → 基本デザイン設定 → ロゴサイズ設定で指定された値に基づいて自動的に縮小されますが、これを無効にしたい場合には `false` を返してください。
 
@@ -749,5 +749,5 @@ add_filter(
  * @param boolean true
  * @return boolean
  */
-add_filter( 'snow_monkey_use_auto_logo_size', '__return_false' );
+add_filter( 'snow_monkey_use_auto_custom_logo_size', '__return_false' );
 ```
