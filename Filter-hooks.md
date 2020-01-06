@@ -39,6 +39,7 @@
 - [snow_monkey_wp_awesome_widgets_view_args](#snow_monkey_wp_awesome_widgets_view_args)
 - [snow_monkey_wp_awesome_widgets_view_render （ウィジェットの HTML をカスタマイズ）](#snow_monkey_wp_awesome_widgets_view_render)
 - [snow_monkey_use_auto_custom_logo_size （ロゴの自動サイズ指定の有効/無効）](#snow_monkey_use_auto_custom_logo_size)
+- [snow_monkey_debug （ロゴの自動サイズ指定の有効/無効）](#snow_monkey_debug)
 
 # Filter hooks リファレンス
 
@@ -750,4 +751,12 @@ add_filter(
  * @return boolean
  */
 add_filter( 'snow_monkey_use_auto_custom_logo_size', '__return_false' );
+```
+
+## snow_monkey_debug
+
+テンプレートパーツ読み込み開始終了時のコメント出力、テンプレート上書き時に親テンプレートが更新/移動したときのデバッグコメント表示/ログ出力を有効化します。（WordPress のデバッグモードも有効にする必要があります。）
+
+```
+add_filter( 'snow_monkey_debug', '__return_true' );
 ```
