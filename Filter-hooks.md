@@ -40,6 +40,7 @@
 - [snow_monkey_wp_awesome_widgets_view_render （ウィジェットの HTML をカスタマイズ）](#snow_monkey_wp_awesome_widgets_view_render)
 - [snow_monkey_use_auto_custom_logo_size （ロゴの自動サイズ指定の有効/無効）](#snow_monkey_use_auto_custom_logo_size)
 - [snow_monkey_debug （デバッグコメント表示/ログ出力の有効/無効）](#snow_monkey_debug)
+- [snow_monkey_has_drop_nav (ドロップナビを表示するかどうか）](#snow_monkey_has_drop_nav)
 
 # Filter hooks リファレンス
 
@@ -759,4 +760,11 @@ add_filter( 'snow_monkey_use_auto_custom_logo_size', '__return_false' );
 
 ```
 add_filter( 'snow_monkey_debug', '__return_true' );
+```
+
+## snow_monkey_has_drop_nav
+ドロップナビを表示するかどうか
+
+```
+add_filter( 'snow_monkey_has_drop_nav', '__return_false' );
 ```
