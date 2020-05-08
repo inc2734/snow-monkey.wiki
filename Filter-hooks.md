@@ -41,6 +41,7 @@
 - [snow_monkey_use_auto_custom_logo_size （ロゴの自動サイズ指定の有効/無効）](#snow_monkey_use_auto_custom_logo_size)
 - [snow_monkey_debug （デバッグコメント表示/ログ出力の有効/無効）](#snow_monkey_debug)
 - [snow_monkey_has_drop_nav (ドロップナビを表示するかどうか）](#snow_monkey_has_drop_nav)
+- [snow_monkey_theme_color （スマホブラウザアドレスバーの色）](#snow_monkey_theme_color)
 
 # Filter hooks リファレンス
 
@@ -767,4 +768,21 @@ add_filter( 'snow_monkey_debug', '__return_true' );
 
 ```
 add_filter( 'snow_monkey_has_drop_nav', '__return_false' );
+```
+
+## snow_monkey_theme_color
+スマホブラウザアドレスバーの色
+
+```
+/**
+ * @since 10.4.0
+ * @param string $theme_color カラーコード
+ * @return string|false
+ */
+add_filter(
+	'snow_monkey_theme_color',
+	function( $theme_color ) {
+		return $theme_color;
+	}
+);
 ```
