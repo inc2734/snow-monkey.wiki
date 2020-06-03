@@ -42,6 +42,7 @@
 - [snow_monkey_debug （デバッグコメント表示/ログ出力の有効/無効）](#snow_monkey_debug)
 - [snow_monkey_has_drop_nav (ドロップナビを表示するかどうか）](#snow_monkey_has_drop_nav)
 - [snow_monkey_theme_color （スマホブラウザアドレスバーの色）](#snow_monkey_theme_color)
+- [snow_monkey_comment_form_args （コメントフォームの引数）](#snow_monkey_comment_form_args)
 
 # Filter hooks リファレンス
 
@@ -783,6 +784,24 @@ add_filter(
 	'snow_monkey_theme_color',
 	function( $theme_color ) {
 		return $theme_color;
+	}
+);
+```
+
+## snow_monkey_comment_form_args
+コメントフォームの引数
+
+```
+/**
+ * @see https://developer.wordpress.org/reference/functions/comment_form/
+ * @since 10.8.0
+ * @param array $args
+ * @return array
+ */
+add_filter(
+	'snow_monkey_comment_form_args',
+	function( $args ) {
+		return $args;
 	}
 );
 ```
