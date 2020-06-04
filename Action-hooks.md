@@ -20,6 +20,10 @@
 - [snow_monkey_append_entry_content （エントリーコンテンツの最終に HTML を追加する）](#snow_monkey_append_entry_content)
 - [snow_monkey_before_entry_content （エントリーコンテンツの前に HTML を追加する）](#snow_monkey_before_entry_content)
 - [snow_monkey_after_entry_content （エントリーコンテンツの後に HTML を追加する）](#snow_monkey_after_entry_content)
+- [snow_monkey_prepend_archive_entry_content （アーカイブページのエントリーコンテンツの先頭に HTML を追加する）](#snow_monkey_prepend_archive_entry_content)
+- [snow_monkey_append_archive_entry_content （アーカイブページのエントリーコンテンツの最終に HTML を追加する）](#snow_monkey_append_archive_entry_content)
+- [snow_monkey_before_archive_entry_content （アーカイブページのエントリーコンテンツの前に HTML を追加する）](#snow_monkey_before_archive_entry_content)
+- [snow_monkey_after_archive_entry_content （アーカイブページのエントリーコンテンツの後に HTML を追加する）](#snow_monkey_after_archive_entry_content)
 - [snow_monkey_entry_meta_items （投稿の概要要素(entry_meta)を追加する）](#snow_monkey_entry_meta_items)
 - [snow_monkey_pre_load_customizer （カスタマイザー用ファイルが読み込まれる直前)](#snow_monkey_pre_load_customizer)
 - [snow_monkey_post_load_customizer （カスタマイザー用ファイルが読み込まれた直後)](#snow_monkey_post_load_customizer)
@@ -315,6 +319,9 @@ add_action(
 エントリーコンテンツの先頭に HTML を追加する
 
 ```
+/**
+ * @since 10.8.0
+ */
 add_action(
 	'snow_monkey_prepend_entry_content',
 	function() {
@@ -330,6 +337,9 @@ add_action(
 エントリーコンテンツの最後に HTML を追加する
 
 ```
+/**
+ * @since 10.8.0
+ */
 add_action(
 	'snow_monkey_append_entry_content',
 	function() {
@@ -364,6 +374,78 @@ add_action(
 MEMO: 投稿や固定ページであれば、投稿本文、または固定ページのページ編集内容の最終となります。
 
 ```
+add_action(
+	'snow_monkey_after_entry_content',
+	function() {
+		?>
+		表示したい HTML 文字列
+		<?php
+	}
+);
+```
+
+## snow_monkey_prepend_archive_entry_content
+
+アーカイブページのエントリーコンテンツの先頭に HTML を追加する
+
+```
+/**
+ * @since 10.8.0
+ */
+add_action(
+	'snow_monkey_prepend_archive_entry_content',
+	function() {
+		?>
+		表示したい HTML 文字列
+		<?php
+	}
+);
+```
+
+## snow_monkey_append_archive_entry_content
+
+アーカイブページのエントリーコンテンツの最後に HTML を追加する
+
+```
+/**
+ * @since 10.8.0
+ */
+add_action(
+	'snow_monkey_append_archive_entry_content',
+	function() {
+		?>
+		表示したい HTML 文字列
+		<?php
+	}
+);
+```
+
+## snow_monkey_before_archive_entry_content
+
+アーカイブページのエントリーコンテンツの前に HTML を追加する
+
+```
+/**
+ * @since 10.8.0
+ */
+add_action(
+	'snow_monkey_before_archive_entry_content',
+	function() {
+		?>
+		表示したい HTML 文字列
+		<?php
+	}
+);
+```
+
+## snow_monkey_after_archive_entry_content
+
+アーカイブページのエントリーコンテンツの後に HTML を追加する
+
+```
+/**
+ * @since 10.8.0
+ */
 add_action(
 	'snow_monkey_after_entry_content',
 	function() {
