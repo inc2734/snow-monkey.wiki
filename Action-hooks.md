@@ -1,23 +1,25 @@
 # Action hooks 目次
 
-- [snow_monkey_prepend_drawer_nav （ドロワーナビゲーション内メニュー前に HTML を表示）](#snow_monkey_prepend_drawer_nav)
-- [snow_monkey_append_drawer_nav （ドロワーナビゲーション内メニュー後に HTML を表示）](#snow_monkey_append_drawer_nav)
+- [snow_monkey_prepend_drawer_nav （ドロワーナビゲーションの先頭に HTML を表示）](#snow_monkey_prepend_drawer_nav)
+- [snow_monkey_append_drawer_nav （ドロワーナビゲーションの最後 HTML を表示）](#snow_monkey_append_drawer_nav)
 - [snow_monkey_prepend_body （`<body>` の直後に HTML を表示）](#snow_monkey_prepend_body)
 - [snow_monkey_get_template_part_&lt;slug&gt; （該当のテンプレートパーツの出力を変更）](#snow_monkey_get_template_part_slug)
 - [snow_monkey_get_template_part_&lt;slug&gt;-&lt;name&gt; （該当のテンプレートパーツの出力を変更）](#snow_monkey_get_template_part_slug-name)
-- [snow_monkey_prepend_footer （フッターの前に HTML を挿入）](#snow_monkey_prepend_footer)
-- [snow_monkey_append_footer （フッターの後に HTML を挿入）](#snow_monkey_append_footer)
+- [snow_monkey_prepend_footer （フッターの最初に HTML を挿入）](#snow_monkey_prepend_footer)
+- [snow_monkey_append_footer （フッターの最後に HTML を挿入）](#snow_monkey_append_footer)
 - [snow_monkey_prepend_sidebar （サイドバーの最初に HTML を挿入）](#snow_monkey_prepend_sidebar)
 - [snow_monkey_append_sidebar （サイドバーの最後に HTML を挿入）](#snow_monkey_append_sidebar)
 - [snow_monkey_sidebar （サイドバーのテンプレートパーツの読み込みを制御）](#snow_monkey_sidebar)
-- [snow_monkey_prepend_main （メインコンテンツ前に HTML を追加）](#snow_monkey_prepend_main)
-- [snow_monkey_append_main （メインコンテンツ後に HTML を追加）](#snow_monkey_append_main)
+- [snow_monkey_prepend_main （メインコンテンツの最初に HTML を追加）](#snow_monkey_prepend_main)
+- [snow_monkey_append_main （メインコンテンツの最後に HTML を追加）](#snow_monkey_append_main)
 - [snow_monkey_prepend_contents （コンテンツの先頭に HTML を追加）](#snow_monkey_prepend_contents)
-- [snow_monkey_append_contents （コンテンツの最終に HTML を追加）](#snow_monkey_append_contents)
-- [snow_monkey_before_contents_inner （インナーコンテンツ先頭の位置に HTML を追加する）](#snow_monkey_before_contents_inner)
-- [snow_monkey_after_contents_inner （インナーコンテンツ最終の位置に HTML を追加する）](#snow_monkey_after_contents_inner)
-- [snow_monkey_before_entry_content （エントリーコンテンツの先頭に HTML を追加する）](#snow_monkey_before_entry_content)
-- [snow_monkey_after_entry_content （エントリーコンテンツの最終に HTML を追加する）](#snow_monkey_after_entry_content)
+- [snow_monkey_append_contents （コンテンツの最後に HTML を追加）](#snow_monkey_append_contents)
+- [snow_monkey_before_contents_inner （インナーコンテンツの前に HTML を追加する）](#snow_monkey_before_contents_inner)
+- [snow_monkey_after_contents_inner （インナーコンテンツの後に HTML を追加する）](#snow_monkey_after_contents_inner)
+- [snow_monkey_prepend_entry_content （エントリーコンテンツの先頭に HTML を追加する）](#snow_monkey_prepend_entry_content)
+- [snow_monkey_append_entry_content （エントリーコンテンツの最終に HTML を追加する）](#snow_monkey_append_entry_content)
+- [snow_monkey_before_entry_content （エントリーコンテンツの前に HTML を追加する）](#snow_monkey_before_entry_content)
+- [snow_monkey_after_entry_content （エントリーコンテンツの後に HTML を追加する）](#snow_monkey_after_entry_content)
 - [snow_monkey_entry_meta_items （投稿の概要要素(entry_meta)を追加する）](#snow_monkey_entry_meta_items)
 - [snow_monkey_pre_load_customizer （カスタマイザー用ファイルが読み込まれる直前)](#snow_monkey_pre_load_customizer)
 - [snow_monkey_post_load_customizer （カスタマイザー用ファイルが読み込まれた直後)](#snow_monkey_post_load_customizer)
@@ -26,7 +28,7 @@
 
 ## snow_monkey_prepend_drawer_nav
 
-ドロワーナビゲーション内メニュー前に HTML を表示
+ドロワーナビゲーションの先頭 HTML を表示
 
 ```
 add_action(
@@ -41,7 +43,7 @@ add_action(
 
 ## snow_monkey_append_drawer_nav
 
-ドロワーナビゲーション内メニュー後に HTML を表示
+ドロワーナビゲーションの最後に HTML を表示
 
 ```
 add_action(
@@ -121,7 +123,7 @@ add_action(
 
 ## snow_monkey_prepend_footer
 
-フッターの前に HTML を挿入する
+フッターの最初に HTML を挿入する
 
 MEMO: 位置的には、`<footer>` の後（ソーシャルナビの前）となる。
 
@@ -138,7 +140,7 @@ add_action(
 
 ## snow_monkey_append_footer
 
-フッターの後に HTML を挿入する
+フッターの最後に HTML を挿入する
 
 MEMO: 位置的には、 `</footer>` の前。コピーライトの上（正しくはページトップの前）となる。
 
@@ -206,7 +208,7 @@ add_action(
 
 ## snow_monkey_prepend_main
 
-メインコンテンツ前に HTML を追加
+メインコンテンツの最初に HTML を追加
 
 MEMO: `<main>` の後に追加される。
 
@@ -223,7 +225,7 @@ add_action(
 
 ## snow_monkey_append_main
 
-メインコンテンツ後に HTML を追加
+メインコンテンツの最後に HTML を追加
 
 MEMO: `</main>` の前に追加される。
 
@@ -258,7 +260,7 @@ add_action(
 
 ## snow_monkey_append_contents
 
-コンテンツの最終に HTML を追加
+コンテンツの最後に HTML を追加
 
 MEMO: `<div class="l-contents" role="document">` の閉じタグ前に追加される。<br>
 位置としては、ソーシャルナビを含む、フッター表示の前です。
@@ -276,7 +278,7 @@ add_action(
 
 ## snow_monkey_before_contents_inner
 
-インナーコンテンツ先頭の位置に HTML を追加する
+インナーコンテンツの前に HTML を追加する
 
 MEMO: 位置としては、パンくずをコンテンツの上と設定していれば、その下辺りになります。
 
@@ -293,7 +295,7 @@ add_action(
 
 ## snow_monkey_after_contents_inner
 
-インナーコンテンツ最終の位置に HTML を追加する
+インナーコンテンツの後に HTML を追加する
 
 MEMO: 位置としては、パンくずをコンテンツの下と設定していれば、その上辺りになります。
 
@@ -308,9 +310,39 @@ add_action(
 );
 ```
 
-## snow_monkey_before_entry_content
+## snow_monkey_prepend_entry_content
 
 エントリーコンテンツの先頭に HTML を追加する
+
+```
+add_action(
+	'snow_monkey_prepend_entry_content',
+	function() {
+		?>
+		表示したい HTML 文字列
+		<?php
+	}
+);
+```
+
+## snow_monkey_append_entry_content
+
+エントリーコンテンツの最後に HTML を追加する
+
+```
+add_action(
+	'snow_monkey_append_entry_content',
+	function() {
+		?>
+		表示したい HTML 文字列
+		<?php
+	}
+);
+```
+
+## snow_monkey_before_entry_content
+
+エントリーコンテンツの前に HTML を追加する
 
 MEMO: 投稿や固定ページであれば、投稿本文、または固定ページのページ編集内容の先頭となります。
 
@@ -327,7 +359,7 @@ add_action(
 
 ## snow_monkey_after_entry_content
 
-エントリーコンテンツの最終に HTML を追加する
+エントリーコンテンツの後に HTML を追加する
 
 MEMO: 投稿や固定ページであれば、投稿本文、または固定ページのページ編集内容の最終となります。
 
