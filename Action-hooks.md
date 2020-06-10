@@ -78,6 +78,7 @@ add_action(
 ```
 
 ## snow_monkey_get_template_part_&lt;slug&gt;
+**非推奨**
 
 該当のテンプレートパーツの出力を変更
 
@@ -102,6 +103,7 @@ add_action(
 ```
 
 ## snow_monkey_get_template_part_&lt;slug&gt;-&lt;name&gt;
+**非推奨**
 
 該当のテンプレートパーツの出力を変更
 
