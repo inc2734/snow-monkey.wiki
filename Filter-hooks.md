@@ -12,6 +12,7 @@
 - [snow_monkey_copyright （copyrightの記述を設定）](#snow_monkey_copyright)
 - [snow_monkey_get_template_part_args （テンプレートパーツの取得クエリを操作）](#snow_monkey_get_template_part_args)
 - [snow_monkey_template_part_render （テンプレートパーツの最終出力を変更）](#snow_monkey_template_part_render)
+- [snow_monkey_pre_template_part_render （テンプレートパーツの出力内容を定義）](#snow_monkey_pre_template_part_render)
 - [snow_monkey_design_skin_choices （デザインスキンの選択設定）](#snow_monkey_design_skin_choices)
 - [snow_monkey_recent_posts_widget_args （ウィジェット「Snow Monkey: 最近の投稿」の取得クエリを操作）](#snow_monkey_recent_posts_widget_args)
 - [snow_monkey_recent_posts_widget_args_&lt;$widget_id&gt; （ウィジェット「Snow Monkey: 最近の投稿」の該当ウィジェットIDの取得クエリを操作）](#snow_monkey_recent_posts_widget_args_widget_id)
@@ -257,6 +258,29 @@ add_filter(
 			$html
 		);
 		return $html;
+	},
+	10,
+	4
+);
+```
+
+## snow_monkey_pre_template_part_render
+
+テンプレートパーツの出力内容を定義します。
+null 以外が返されるとテンプレートファイルはロードされません。
+
+```
+/**
+ * @param null テンプレートパーツの出力HTML
+ * @param $slug テンプレートパーツのslug
+ * @param $name テンプレートパーツの名前
+ * @param $vars テンプレートパーツのリクエスト配列
+ * @return string
+ */
+add_filter(
+	'snow_monkey_pre_template_part_render',
+	function( $html, $slug, $name, $vars ) {
+		return 'New HTML';
 	},
 	10,
 	4
