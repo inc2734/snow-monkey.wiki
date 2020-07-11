@@ -796,18 +796,20 @@ add_filter( 'snow_monkey_has_drop_nav', '__return_false' );
 ```
 
 ## snow_monkey_theme_color
-スマホブラウザアドレスバーの色
+
+スマホのブラウザ閲覧時に表示されるアドレスバーの色(meta theme-color)を変更します。
+デフォルトの場合、Snow Monkeyテーマのアクセントカラーが使用されています。
 
 ```
 /**
  * @since 10.4.0
  * @param string $theme_color カラーコード
- * @return string|false
+ * @return string
  */
 add_filter(
 	'snow_monkey_theme_color',
 	function( $theme_color ) {
-		return $theme_color;
+		return '#000'; // ここで好きなカラーコードを返却します
 	}
 );
 ```
