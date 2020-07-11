@@ -815,18 +815,22 @@ add_filter(
 ```
 
 ## snow_monkey_comment_form_args
-コメントフォームの引数
+コメントフォームの引数を設定します
+
+MEMO: argsのパラメータなどは [https://wpdocs.osdn.jp/関数リファレンス/comment_form#.24args](https://wpdocs.osdn.jp/関数リファレンス/comment_form#.24args) を参考にしてください
 
 ```
 /**
  * @see https://developer.wordpress.org/reference/functions/comment_form/
  * @since 10.8.0
- * @param array $args
+ * @param array $args コメントフォームのオプション配列()
  * @return array
  */
 add_filter(
 	'snow_monkey_comment_form_args',
 	function( $args ) {
+		// 'コメントを送信'ボタンの文字列を'コメントを書く'に変更
+		$args['label_submit'] = 'コメントを書く';
 		return $args;
 	}
 );
