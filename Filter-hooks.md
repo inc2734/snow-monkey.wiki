@@ -17,7 +17,7 @@
 - [snow_monkey_recent_posts_widget_args （ウィジェット「Snow Monkey: 最近の投稿」の取得クエリを操作）](#snow_monkey_recent_posts_widget_args)
 - [snow_monkey_recent_posts_widget_args_&lt;$widget_id&gt; （ウィジェット「Snow Monkey: 最近の投稿」の該当ウィジェットIDの取得クエリを操作）](#snow_monkey_recent_posts_widget_args_widget_id)
 - [snow_monkey_pre_page_header_image_url （ページヘッダーの画像URLを設定）](#snow_monkey_pre_page_header_image_url)
-- [snow_monkey_page_header_image_url（ページヘッダーの画像URLを設定 - 廃止予定）](#snow_monkey_page_header_image_url)
+- [snow_monkey_page_header_image_url（ページヘッダーの画像URLを設定 - 廃止）](#snow_monkey_page_header_image_url)
 - [snow_monkey_content_width （コンテンツの横幅を設定する）](#snow_monkey_content_width)
 - [snow_monkey_is_output_page_header_title （ページヘッダータイトルの表示の有効 / 無効を設定）](#snow_monkey_is_output_page_header_title)
 - [snow_monkey_is_output_page_header （ページヘッダーの表示の有効 / 無効を設定）](#snow_monkey_is_output_page_header)
@@ -114,9 +114,10 @@ add_filter(
 ```
 
 ## snow_monkey_template_part_root
+**v5.3.1以降、非推奨**
+( 後述の `snow_monkey_template_part_root_hierarchy` に移行 ）
 
 テンプレートのルートディレクトリを設定<br>
-( 5.3.1以降、非推奨。後述の `snow_monkey_template_part_root_hierarchy` に移行 ）
 
 MEMO:<br>
 テンプレートのルートディレクトリとして参照する。<br>
@@ -143,9 +144,9 @@ add_filter(
 ```
 
 ## snow_monkey_template_part_root_hierarchy
+( 5.3.0以降 ）
 
 テンプレートのルートディレクトリを配列で設定<br>
-( 5.3.0以降 ）
 
 MEMO:<br>
 配列内を順にルートディレクトリとして参照する。<br>
@@ -196,9 +197,9 @@ add_filter(
 ```
 
 ## snow_monkey_blocks_pro
+**内部用フックの為、使用は非推奨**
 
 別プラグインの Snow Monkey Blocks の Pro ブロックの使用許可を設定する<br>
-(内部用な為、使用は非推奨)
 
 ```
 add_filter( 'snow_monkey_blocks_pro', '__return_true' );
@@ -295,7 +296,7 @@ add_filter(
 デザインスキンの選択設定
 
 MEMO: デザインスキンに対して使用する。<br>
-実際に存在しないデザインスキンを反映させると問題となるので、デザインスキン以外での使用は非推奨。
+実際に存在しないデザインスキンを反映させると問題となるので、デザインスキン以外での使用は **非推奨**
 
 ```
 /**
@@ -371,9 +372,8 @@ add_filter(
 ```
 
 ## snow_monkey_page_header_image_url
-
-5.6.1現在、廃止予定フック<br>
-前述の `snow_monkey_pre_page_header_image_url` へ変更されました。<br>
+**v5.6.1以降、廃止**
+( 前述の `snow_monkey_pre_page_header_image_url` へ変更されました) <br>
 使い方などは、そちらをご確認ください。
 
 ## snow_monkey_content_width
