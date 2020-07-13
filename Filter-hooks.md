@@ -83,6 +83,9 @@ add_filter( 'snow_monkey_display_child_pages', '__return_true' );
 add_filter(
 	'snow_monkey_related_posts_args',
 	function( $args ) {
+		// 例: 関連記事の表示最大数を12件に変更する
+		$args[ 'posts_per_page' ] = 12;
+
 		return $args;
 	}
 );
