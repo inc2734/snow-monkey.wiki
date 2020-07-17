@@ -41,8 +41,8 @@
 - [snow_monkey_wp_awesome_widgets_view_render （ウィジェットの HTML をカスタマイズ）](#snow_monkey_wp_awesome_widgets_view_render)
 - [snow_monkey_use_auto_custom_logo_size （ロゴの自動サイズ指定の有効/無効）](#snow_monkey_use_auto_custom_logo_size)
 - [snow_monkey_debug （デバッグコメント表示/ログ出力の有効/無効）](#snow_monkey_debug)
-- [snow_monkey_has_drop_nav (ドロップナビを表示するかどうか）](#snow_monkey_has_drop_nav)
-- [snow_monkey_theme_color （スマホブラウザアドレスバーの色）](#snow_monkey_theme_color)
+- [snow_monkey_has_drop_nav (ドロップナビゲーションを非表示化）](#snow_monkey_has_drop_nav)
+- [snow_monkey_theme_color （スマホブラウザアドレスバーの色を設定する）](#snow_monkey_theme_color)
 - [snow_monkey_comment_form_args （コメントフォームの引数）](#snow_monkey_comment_form_args)
 
 # Filter hooks リファレンス
