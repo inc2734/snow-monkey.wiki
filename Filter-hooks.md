@@ -792,7 +792,12 @@ add_filter( 'snow_monkey_debug', '__return_true' );
 ```
 
 ## snow_monkey_has_drop_nav
-ドロップナビを表示するかどうか
+ヘッダーが、`simple` と `left` 以外の場合、ドロップナビゲーションを非表示に変更できます。
+
+MEMO: これは `false` を返却する事で、ドロップナビゲーションの表示を行わなくすることを想定したフックです。
+`true` を返却した場合に、ドロップナビゲーションが表示されるようにはなりません。
+
+補足: ドロップナビゲーションは、スクロールしたときに上からピロっとでてくるメニューのことです。
 
 ```
 add_filter( 'snow_monkey_has_drop_nav', '__return_false' );
