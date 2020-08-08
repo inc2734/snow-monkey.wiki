@@ -549,25 +549,31 @@ add_filter(
 ソーシャルナビゲーションの各メニュー項目の出力を変更
 
 ※ Snow Monkey v6 ベータ２より追加
+※ Snow Monkey v11より第4引数 $item が追加
 
 ```
 /**
  * @param $new_item_output 表示される各メニュー項目のaリンクタグ
  * @param $item_output 出力されるメニュー項目
  * @param $args ソーシャルナビゲーションの要素配列
+ * @param $item ソーシャルナビゲーションのアイテム構造変数
  * @return $new_item_output 表示される各メニュー項目のaリンクタグ
  */
 add_filter(
 	'snow_monkey_social_nav_item',
-	function( $new_item_output, $item_output, $args ) {
-		// itunes.apple.comを含むURLをApp Storeアイコンに変更するサンプル
+	function( $new_item_output, $item_output, $args, $item ) {
+		// itunes.apple.comを含むURLをApp Storeアイコンに変更するサンプル（v11未満の場合）
 		if ( false !== strpos( $item_output, 'itunes.apple.com' ) ) {
 			$new_item_output = str_replace( $args->link_before, '<i class="fab fa-app-store"></i>' . $args->link_before, $item_output );
+		}
+		// itunes.apple.comを含むURLをApp Storeアイコンに変更するサンプル(v11以上必須です）
+		if ( preg_match( '|^https?://itunes\.apple\.com|', $item->url ) ) {
+			$new_item_output = str_replace( $args->link_before, '<i class="fab fa-apple"></i>' . $args->link_before, $item_output );
 		}
 		return $new_item_output;
 	},
 	10,
-	3
+	4 // v11 未満の場合は 3
 );
 ```
 
