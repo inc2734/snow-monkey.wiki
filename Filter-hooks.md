@@ -230,8 +230,6 @@ add_filter(
 
 テンプレートパーツの取得クエリを操作する
 
-## snow_monkey_get_template_part_args
-
 ```
 /**
  * @param $args テンプレート取得クエリ
@@ -244,6 +242,8 @@ add_filter(
 	}
 );
 ```
+
+## snow_monkey_get_template_part_args
 
 テンプレートパーツの取得クエリを操作する
 
