@@ -10,8 +10,11 @@
 - [snow_monkey_google_adsense （Googleアドセンスの設定）](#snow_monkey_google_adsense)
 - [snow_monkey_blocks_pro （Snow Monkey BlocksのProブロックの使用許可を設定）](#snow_monkey_blocks_pro)
 - [snow_monkey_copyright （copyrightの記述を設定）](#snow_monkey_copyright)
+- [snow_monkey_get_template_part_args_&lt;slug&gt; （テンプレートパーツの取得クエリを操作）](#snow_monkey_get_template_part_args_slug)
 - [snow_monkey_get_template_part_args （テンプレートパーツの取得クエリを操作）](#snow_monkey_get_template_part_args)
 - [snow_monkey_template_part_render （テンプレートパーツの最終出力を変更）](#snow_monkey_template_part_render)
+- [snow_monkey_template_part_render_&lt;slug&gt; （テンプレートパーツの最終出力を変更）](#snow_monkey_template_part_render_slug)
+- [snow_monkey_pre_template_part_render_&lt;slug&gt; （テンプレートパーツの出力内容を定義）](#snow_monkey_pre_template_part_render_slug)
 - [snow_monkey_pre_template_part_render （テンプレートパーツの出力内容を定義）](#snow_monkey_pre_template_part_render)
 - [snow_monkey_design_skin_choices （デザインスキンの選択設定）](#snow_monkey_design_skin_choices)
 - [snow_monkey_recent_posts_widget_args （ウィジェット「Snow Monkey: 最近の投稿」の取得クエリを操作）](#snow_monkey_recent_posts_widget_args)
@@ -223,7 +226,24 @@ add_filter(
 );
 ```
 
+## snow_monkey_get_template_part_args_&lt;slug&gt;
+
+テンプレートパーツの取得クエリを操作する
+
 ## snow_monkey_get_template_part_args
+
+```
+/**
+ * @param $args テンプレート取得クエリ
+ * @return $args テンプレート取得クエリ
+ */
+add_filter(
+	'snow_monkey_get_template_part_args_template-parts/common/breadcrumbs',
+	function( $args ) {
+		return $args;
+	}
+);
+```
 
 テンプレートパーツの取得クエリを操作する
 
@@ -239,6 +259,31 @@ add_filter(
 	function( $args ) {
 		return $args;
 	}
+);
+```
+
+## snow_monkey_template_part_render_&lt;slug&gt;
+
+テンプレートパーツの最終出力を書き換える
+
+```
+/**
+ * @param $html テンプレートパーツの出力HTML
+ * @param $name テンプレートパーツの名前
+ * @param $vars テンプレートパーツのリクエスト配列
+ */
+add_filter(
+	'snow_monkey_template_part_render_template-parts/common/breadcrumbs',
+	function( $html, $name, $vars ) {
+		$html = str_replace(
+			'書き換え前の文字列',
+			'書き換え後の文字列',
+			$html
+		);
+		return $html;
+	},
+	10,
+	3
 );
 ```
 
@@ -265,6 +310,28 @@ add_filter(
 	},
 	10,
 	4
+);
+```
+
+## snow_monkey_pre_template_part_render_&lt;slug&gt;
+
+テンプレートパーツの出力内容を定義します。
+null 以外が返されるとテンプレートファイルはロードされません。
+
+```
+/**
+ * @param null テンプレートパーツの出力HTML
+ * @param $name テンプレートパーツの名前
+ * @param $vars テンプレートパーツのリクエスト配列
+ * @return string
+ */
+add_filter(
+	'snow_monkey_pre_template_part_render_template-parts/common/breadcrumbs',
+	function( $html, $name, $vars ) {
+		return 'New HTML';
+	},
+	10,
+	3
 );
 ```
 
