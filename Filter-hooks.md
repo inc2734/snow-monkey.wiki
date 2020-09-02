@@ -6,6 +6,7 @@
 - [snow_monkey_related_posts_args （関連記事のクエリをカスタマイズ）](#snow_monkey_related_posts_args)
 - [snow_monkey_breadcrumbs （パンくずの設定）](#snow_monkey_breadcrumbs)
 - [snow_monkey_template_part_root （テンプレートのルートディレクトリを設定）](#snow_monkey_template_part_root)
+- [snow_monkey_template_part_root_hierarchy_&lt;slug&gt; （テンプレートのルートディレクトリを配列で設定）](#snow_monkey_template_part_root_hierarchy_slug)
 - [snow_monkey_template_part_root_hierarchy （テンプレートのルートディレクトリを配列で設定）](#snow_monkey_template_part_root_hierarchy)
 - [snow_monkey_google_adsense （Googleアドセンスの設定）](#snow_monkey_google_adsense)
 - [snow_monkey_blocks_pro （Snow Monkey BlocksのProブロックの使用許可を設定）](#snow_monkey_blocks_pro)
@@ -146,8 +147,9 @@ add_filter(
 );
 ```
 
-## snow_monkey_template_part_root_hierarchy
-( 5.3.0以降 ）
+
+
+## snow_monkey_template_part_root_hierarchy_&lt;slug&gt;
 
 テンプレートのルートディレクトリを配列で設定<br>
 
@@ -162,6 +164,39 @@ MEMO:<br>
 
 ```
 /**
+ * @since 11.2.0
+ * @param array $hierarchy ルートディレクトリ配列
+ * @param array $name 対象のtemplateの名前
+ * @param array $vars パラメータ
+ * @return $root ルート先とするディレクトリ配列
+ */
+add_filter(
+	'snow_monkey_template_part_root_hierarchy_template-parts/common/breadcrumbs',
+	function( $hierarchy, $name, $vars ) {
+		$hierarchy[] = __DIR__ . '/template_root';
+		return $hierarchy;
+	},
+	10,
+	3
+);
+```
+
+## snow_monkey_template_part_root_hierarchy
+
+テンプレートのルートディレクトリを配列で設定<br>
+
+MEMO:<br>
+配列内を順にルートディレクトリとして参照する。<br>
+対象のルートディレクトリに対象のテンプレートファイルがある場合はそれを読み込む。<br>
+無ければ、次のルートディレクトリを読んでいく。<br>
+すべてがない場合、テーマから読み込む。<br>
+<br>
+ルートディレクトリが重複した場合は並びの若い順に一意性を保つ。<br>
+なお、このフィルターフックが複数使用された場合は、優先度が最も低いものの結果が最終的に設定される。<br>
+
+```
+/**
+ * @since 5.3.0
  * @param array $hierarchy ルートディレクトリ配列
  * @param array $slug 対象のtemplateのslug
  * @param array $name 対象のtemplateの名前
