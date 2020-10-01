@@ -29,6 +29,8 @@
 - [snow_monkey_post_load_customizer （カスタマイザー用ファイルが読み込まれた直後)](#snow_monkey_post_load_customizer)
 - [snow_monkey_wp_awesome_widgets_view_&lt;slug&gt; (ウィジェットの HTML を関数内で定義)](#snow_monkey_wp_awesome_widgets_view_slug)
 - [snow_monkey_wp_awesome_widgets_view_&lt;slug&gt;-&lt;name&gt; (ウィジェットの HTML を関数内で定義)](#snow_monkey_wp_awesome_widgets_view_slug-name)
+- [snow_monkey_before_header_site_branding_column (ヘッダーロゴの左に HTML を追加する)](#snow_monkey_before_header_site_branding_column)
+- [snow_monkey_after_header_site_branding_column (ヘッダーロゴの右に HTML を追加する)](#snow_monkey_after_header_site_branding_column)
 
 ## snow_monkey_prepend_drawer_nav
 
@@ -523,6 +525,42 @@ add_action(
 add_action(
 	'snow_monkey_wp_awesome_widgets_view_<slug>-<name>',
 	function( $vars ) {
+		?>
+		HTML
+		<?php
+	}
+);
+```
+
+## snow_monkey_before_header_site_branding_column
+
+ヘッダーロゴの左に HTML を追加する
+
+```
+/**
+ * @since v11.5.0
+ */
+add_action(
+	'snow_monkey_before_header_site_branding_column',
+	function() {
+		?>
+		HTML
+		<?php
+	}
+);
+```
+
+## snow_monkey_after_header_site_branding_column
+
+ヘッダーロゴの右に HTML を追加する
+
+```
+/**
+ * @since v11.5.0
+ */
+add_action(
+	'snow_monkey_after_header_site_branding_column',
+	function() {
 		?>
 		HTML
 		<?php
