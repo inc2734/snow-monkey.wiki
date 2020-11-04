@@ -4,7 +4,7 @@
 - [snow_monkey_display_contents_outline （投稿への目次の自動表示を有効化）](#snow_monkey_display_contents_outline)
 - [snow_monkey_display_child_pages （固定ページへの「このページの子ページ」の自動表示を有効化）](#snow_monkey_display_child_pages)
 - [snow_monkey_related_posts_args （関連記事のクエリをカスタマイズ）](#snow_monkey_related_posts_args)
-- [snow_monkey_breadcrumbs （パンくずの設定）](#snow_monkey_breadcrumbs)
+- [snow_monkey_breadcrumbs （パンくずの項目を変更する）](#snow_monkey_breadcrumbs)
 - [snow_monkey_template_part_root （テンプレートのルートディレクトリを設定）](#snow_monkey_template_part_root)
 - [snow_monkey_template_part_root_hierarchy_&lt;slug&gt; （テンプレートのルートディレクトリを配列で設定）](#snow_monkey_template_part_root_hierarchy_slug)
 - [snow_monkey_template_part_root_hierarchy （テンプレートのルートディレクトリを配列で設定）](#snow_monkey_template_part_root_hierarchy)
@@ -97,12 +97,21 @@ add_filter(
 
 ## snow_monkey_breadcrumbs
 
-パンくずの設定
+パンくずの項目を変更する
+
+※ パンくずとは、ホームから現在のページまでを指しているコンポーネントのことです。このフックでは、その項目を変更できます。
+
+パンくず項目の配列は、下記の連想配列を所有しています。
+
+| キー名 | 説明 |
+| --- | --- |
+| link | パンくず項目をクリックした際に開かれるリンク先URL（空の場合、現在開かれているページが代入されます） |
+| title | パンくず項目の表示文字列 |
 
 ```
 /**
- * @param array $items パンくずの配列
- * @return array パンくずの配列
+ * @param array $items パンくず項目の配列
+ * @return array パンくず項目の配列
  */
 add_filter(
 	'snow_monkey_breadcrumbs',
