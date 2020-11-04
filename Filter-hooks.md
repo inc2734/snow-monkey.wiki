@@ -28,7 +28,7 @@
 - [snow_monkey_page_header_title （ページヘッダータイトルを設定）](#snow_monkey_page_header_title)
 - [snow_monkey_page_header_thumbnail_size （ページヘッダー内のアイキャッチ画像サイズを設定）](#snow_monkey_page_header_thumbnail_size)
 - [snow_monkey_entry_summary_title_num_words （投稿タイトルのトリム文字数を指定）](#snow_monkey_entry_summary_title_num_words)
-- [snow_monkey_layout （表示させるレイアウトを設定）](#snow_monkey_layout)
+- [snow_monkey_layout （表示するページレイアウトの設定を行う）](#snow_monkey_layout)
 - [snow_monkey_view （表示するビューを設定）](#snow_monkey_view)
 - [snow_monkey_child_pages_title （子ページのタイトルを設定）](#snow_monkey_child_pages_title)
 - [snow_monkey_controller （表示するコントローラーを設定）](#snow_monkey_controller)
@@ -609,11 +609,11 @@ add_filter(
 
 ## snow_monkey_layout
 
-表示させるレイアウトを設定します。
+表示するページレイアウトの設定を行います。
 
-レイアウトは「投稿の属性」の「テンプレート」にも該当しています。
+※ このフックで設定可能なページレイアウトとは、「投稿の属性」の「テンプレート」に該当しているページ全体のレイアウトを指しています。
 
-| Property | Description |
+| レイアウトのプロパティ値 | プロパティの説明 |
 | --- | --- |
 | blank-content | ランディングページ（ヘッダー・フッターあり） |
 | blank-slim | ランディングページ（スリム幅） |
@@ -626,15 +626,14 @@ add_filter(
 
 ```
 /**
- * @param $layout レイアウト名
- * @return $layout レイアウト名
+ * @param $layout レイアウトのプロパティ値
+ * @return $layout レイアウトのプロパティ値
  */
 add_filter(
 	'snow_monkey_layout',
 	function( $layout ) {
 		return 'one-column';
-	},
-	10
+	}
 );
 ```
 
