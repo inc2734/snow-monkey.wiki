@@ -609,7 +609,20 @@ add_filter(
 
 ## snow_monkey_layout
 
-表示させるレイアウトを設定します
+表示させるレイアウトを設定します。
+
+レイアウトは「投稿の属性」の「テンプレート」にも該当しています。
+
+| Property | Description |
+| --- | --- |
+| blank-content | ランディングページ（ヘッダー・フッターあり） |
+| blank-slim | ランディングページ（スリム幅） |
+| blank | ランディングページ |
+| left-sidebar | 左サイドバー |
+| one-column-full | フル幅 |
+| one-column-slim | 1カラム（スリム幅） |
+| one-column | 1カラム |
+| right-sidebar | 右サイドバー |
 
 ```
 /**
