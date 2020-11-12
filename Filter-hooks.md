@@ -48,6 +48,7 @@
 - [snow_monkey_has_drop_nav (ドロップナビゲーションを非表示化）](#snow_monkey_has_drop_nav)
 - [snow_monkey_theme_color （スマホブラウザアドレスバーの色を設定する）](#snow_monkey_theme_color)
 - [snow_monkey_comment_form_args （コメントフォームの引数）](#snow_monkey_comment_form_args)
+- [snow_monkey_loading_method（ファイル読み込み方法の変更）](#snow_monkey_loading_method)
 
 # Filter hooks リファレンス
 
@@ -983,5 +984,26 @@ add_filter(
 		$args['label_submit'] = 'コメントを書く';
 		return $args;
 	}
+);
+```
+
+## snow_monkey_loading_method
+
+ファイル読み込み方法を変更できます。
+
+```
+/**
+ * @since 11.8.0
+ * @param string $method 読み込み方法。get_template_parts | include_files | load_theme_files
+ * @param string $path ディレクトリーパス
+ * @return string
+ */
+add_filter(
+	'snow_monkey_loading_method',
+	function( $method, $path ) {
+		return 'include_files';
+	},
+	10,
+	2
 );
 ```
