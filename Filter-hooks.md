@@ -990,11 +990,16 @@ add_filter(
 ## snow_monkey_loading_method
 
 ファイル読み込み方法を変更できます。
+get_template_parts にすると `Helper::get_template_parts()` で設定ファイルが読み込まれ、include_files にすると `Helper::include_files()` でファイルが読み込まれます。
+
+- get_template_parts : 子テーマ My Snow Monkey で読み込まれたファイルの上書きが可能。
+- load_theme_files : 子テーマで読み込まれたファイルの上書きが可能。
+- include_files : 上書き不可。
 
 ```
 /**
  * @since 11.8.0
- * @param string $method 読み込み方法。get_template_parts | include_files | load_theme_files
+ * @param string $method 読み込み方法。get_template_parts | load_theme_files | include_files
  * @param string $path ディレクトリーパス
  * @return string
  */
