@@ -996,6 +996,8 @@ get_template_parts にすると `Helper::get_template_parts()` で設定ファ�
 - load_theme_files : 子テーマで読み込まれたファイルの上書きが可能。
 - include_files : 上書き不可。
 
+※get_template_parts 以外にすると Snow Monkey Diet での機能無効化は効かなくなります。
+
 ```
 /**
  * @since 11.8.0
