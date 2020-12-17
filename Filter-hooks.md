@@ -879,9 +879,6 @@ add_filter(
 /**
  * @since 8.0.0
  * @param array $args
- *  @var string $slug
- *  @var string $name
- *  @var array $vars
  * @param array
  */
 add_filter(
