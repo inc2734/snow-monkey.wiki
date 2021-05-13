@@ -48,7 +48,8 @@
 - [snow_monkey_has_drop_nav (ドロップナビゲーションを非表示化）](#snow_monkey_has_drop_nav)
 - [snow_monkey_theme_color （スマホブラウザアドレスバーの色を設定する）](#snow_monkey_theme_color)
 - [snow_monkey_comment_form_args （コメントフォームの引数）](#snow_monkey_comment_form_args)
-- [snow_monkey_loading_method（ファイル読み込み方法の変更）](#snow_monkey_loading_method)
+- [snow_monkey_oembed_blog_card_cache_directory（ブログカードキャッシュの保存先を変更）](#snow_monkey_oembed_blog_card_cache_directory)
+- [snow_monkey_template_cache_directory（テンプレートキャッシュの保存先を変更）](#snow_monkey_template_cache_directory)
 
 # Filter hooks リファレンス
 
@@ -1009,5 +1010,31 @@ add_filter(
 	},
 	10,
 	2
+);
+```
+
+## snow_monkey_oembed_blog_card_cache_directory
+
+ブログカードキャッシュの保存先を変更できます。
+
+```
+add_filter(
+	'snow_monkey_oembed_blog_card_cache_directory',
+	function( $directory ) {
+		return $directory;
+	}
+);
+```
+
+## snow_monkey_template_cache_directory
+
+テンプレートキャッシュの保存先を変更できます。
+
+```
+add_filter(
+	'snow_monkey_template_cache_directory',
+	function( $directory ) {
+		return $directory;
+	}
 );
 ```
