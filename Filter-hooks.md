@@ -992,6 +992,7 @@ get_template_parts にすると `Helper::get_template_parts()` で設定ファ�
 
 - get_template_parts : 子テーマ My Snow Monkey で読み込まれたファイルの上書きが可能。
 - load_theme_files : 子テーマで読み込まれたファイルの上書きが可能。
+- concat : キャッシュしたファイルを読み込み。子テーマで上書きしている場合は子テーマのファイルをキャッシュします。
 - include_files : 上書き不可。
 
 ※get_template_parts 以外にすると Snow Monkey Diet での機能無効化は効かなくなります。
@@ -999,17 +1000,18 @@ get_template_parts にすると `Helper::get_template_parts()` で設定ファ�
 ```
 /**
  * @since 11.8.0
- * @param string $method 読み込み方法。get_template_parts | load_theme_files | include_files
+ * @param string $method 読み込み方法。get_template_parts | load_theme_files | concat | include_files
  * @param string $path ディレクトリーパス
+ * @param string $directory_slug 対象ディレクトリのテーマからの相対パス
  * @return string
  */
 add_filter(
 	'snow_monkey_loading_method',
-	function( $method, $path ) {
+	function( $method, $path, $directory_slug ) {
 		return 'include_files';
 	},
 	10,
-	2
+	3
 );
 ```
 
