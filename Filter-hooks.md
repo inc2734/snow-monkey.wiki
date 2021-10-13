@@ -50,6 +50,8 @@
 - [snow_monkey_comment_form_args （コメントフォームの引数）](#snow_monkey_comment_form_args)
 - [snow_monkey_oembed_blog_card_cache_directory（ブログカードキャッシュの保存先を変更）](#snow_monkey_oembed_blog_card_cache_directory)
 - [snow_monkey_template_cache_directory（テンプレートキャッシュの保存先を変更）](#snow_monkey_template_cache_directory)
+- [snow_monkey_editor_color_palette（エディターで選択できるカラーパレットの色を変更）](#snow_monkey_editor_color_palette)
+- [snow_monkey_editor_font_sizes（エディターで選択できるフォントサイズの種類を変更）](#snow_monkey_editor_font_sizes)
 
 # Filter hooks リファレンス
 
@@ -1037,6 +1039,32 @@ add_filter(
 	'snow_monkey_template_cache_directory',
 	function( $directory ) {
 		return $directory;
+	}
+);
+```
+
+## snow_monkey_editor_color_palette
+
+エディターで選択できるカラーパレットの色を変更できます。
+
+```
+add_filter(
+	'snow_monkey_editor_color_palette',
+	function( $color_palette ) {
+		return $color_palette;
+	}
+);
+```
+
+## snow_monkey_editor_font_sizes
+
+エディターで選択できるフォントサイズの種類を変更できます。
+
+```
+add_filter(
+	'snow_monkey_editor_font_sizes',
+	function( $font_sizes ) {
+		return $font_sizes;
 	}
 );
 ```
