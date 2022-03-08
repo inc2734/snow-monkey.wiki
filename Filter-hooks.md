@@ -52,6 +52,7 @@
 - [snow_monkey_template_cache_directory（テンプレートキャッシュの保存先を変更）](#snow_monkey_template_cache_directory)
 - [snow_monkey_editor_color_palette（エディターで選択できるカラーパレットの色を変更）](#snow_monkey_editor_color_palette)
 - [snow_monkey_editor_font_sizes（エディターで選択できるフォントサイズの種類を変更）](#snow_monkey_editor_font_sizes)
+- [snow_monkey_protected_more_support_inner_blocks（「more タグとパスワード保護を同時に使用している場合、more タグより前のコンテンツを表示する」の挙動を変更）](#snow_monkey_protected_more_support_inner_blocks)
 
 # Filter hooks リファレンス
 
@@ -1065,6 +1066,19 @@ add_filter(
 	'snow_monkey_editor_font_sizes',
 	function( $font_sizes ) {
 		return $font_sizes;
+	}
+);
+```
+
+## snow_monkey_protected_more_support_inner_blocks
+
+「more タグとパスワード保護を同時に使用している場合、more タグより前のコンテンツを表示する」のとき、more タグが入れ子にして配置している場合、その親ブロックの範囲においてコンテンツを保護するように変更できます。
+
+```
+add_filter(
+	'snow_monkey_protected_more_support_inner_blocks',
+	function() {
+		return true;
 	}
 );
 ```
