@@ -51,6 +51,7 @@
 - [snow_monkey_oembed_blog_card_cache_directory（ブログカードキャッシュの保存先を変更）](#snow_monkey_oembed_blog_card_cache_directory)
 - [snow_monkey_template_cache_directory（テンプレートキャッシュの保存先を変更）](#snow_monkey_template_cache_directory)
 - [snow_monkey_editor_color_palette（エディターで選択できるカラーパレットの色を変更）](#snow_monkey_editor_color_palette)
+- [snow_monkey_editor_gradient_presets（エディターで選択できるグラデーションプリセットをカスタマイズできる）](#snow_monkey_editor_gradient_presets)
 - [snow_monkey_editor_font_sizes（エディターで選択できるフォントサイズの種類を変更）](#snow_monkey_editor_font_sizes)
 - [snow_monkey_protected_more_support_inner_blocks（「more タグとパスワード保護を同時に使用している場合、more タグより前のコンテンツを表示する」の挙動を変更）](#snow_monkey_protected_more_support_inner_blocks)
 
@@ -1056,6 +1057,26 @@ add_filter(
 	}
 );
 ```
+
+## snow_monkey_editor_gradient_presets
+
+エディターで選択できるグラデーションプリセットをカスタマイズできます。
+
+add_filter(
+	'snow_monkey_editor_gradient_presets',
+	function( $presets ) {
+		return array_merge(
+			$presets,
+			[
+				[
+					'name'     => 'My gradation 1',
+					'gradient' => 'linear-gradient(135deg, red 0%, black 100%)',
+					'slug'     => 'primary-to-secondary',
+				],
+			]
+		);
+	}
+);
 
 ## snow_monkey_editor_font_sizes
 
