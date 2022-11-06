@@ -1062,6 +1062,7 @@ add_filter(
 
 エディターで選択できるグラデーションプリセットをカスタマイズできます。
 
+```
 add_filter(
 	'snow_monkey_editor_gradient_presets',
 	function( $presets ) {
@@ -1077,6 +1078,7 @@ add_filter(
 		);
 	}
 );
+```
 
 ## snow_monkey_editor_font_sizes
 
