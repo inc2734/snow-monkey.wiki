@@ -451,7 +451,7 @@ add_action(
  * @since 10.8.0
  */
 add_action(
-	'snow_monkey_after_entry_content',
+	'snow_monkey_after_archive_entry_content',
 	function() {
 		?>
 		表示したい HTML 文字列
